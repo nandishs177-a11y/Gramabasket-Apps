@@ -1,134 +1,186 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#176b3a">
-<title>Gramabasket | Fresh groceries</title>
-<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#16864a">
+  <title>Gramabasket - Fresh Groceries</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 <body>
 
-<header class="header">
-  <a class="brand" href="#" onclick="navigate('home')">
-    <b class="logo">g</b>
-    <span>grama<strong>basket</strong><small>FRESHNESS, EVERY DAY</small></span>
-  </a>
-  <button class="location" onclick="editLocation()">📍 <span id="locationText">Your location</span>⌄</button>
-  <button class="account-top" onclick="navigate('account')">👤</button>
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-icon">🧺</div>
+    <div>
+      <h1>Grama<span>basket</span></h1>
+      <small>Freshness at your doorstep</small>
+    </div>
+  </div>
+  <button class="location" onclick="showAddress()">📍 <span id="locationText">Select location</span>⌄</button>
 </header>
 
-<main id="homePage" class="page active">
-  <section class="welcome">
-    <div>
-      <small class="eyebrow">HELLO, GOOD DAY! 👋</small>
-      <h1>Freshness is<br><em>just around the corner.</em></h1>
-      <p>Your local kirana store online — groceries, snacks and daily essentials.</p>
-    </div>
-    <div class="hero-art">🥬 🍅 🥕<br>🍎 🥑 🍌</div>
-  </section>
-
-  <label class="search">
-    ⌕
-    <input id="searchInput" placeholder="Search rice, dal, biscuits, snacks, soap, oil..." type="search">
-    <button id="clearSearch">×</button>
-  </label>
-  <p id="searchMessage" class="muted"></p>
-
-  <section class="banner">
-    <div>
-      <small>FRESH PICKS FOR YOU</small>
-      <h2>Your kirana store.<br>Now online.</h2>
-      <p>Order everyday essentials from one place.</p>
-      <button onclick="document.getElementById('catalogue').scrollIntoView({behavior:'smooth'})">Explore groceries →</button>
-    </div>
-    <div class="banner-art">🥦<br>🍊🥑</div>
-  </section>
-
-  <section class="section">
-    <div class="section-head">
+<main>
+  <!-- HOME -->
+  <section id="homePage" class="page active">
+    <div class="welcome">
       <div>
-        <small class="eyebrow">BROWSE YOUR FAVOURITES</small>
-        <h2>Shop by category</h2>
+        <p class="eyebrow">YOUR DAILY GROCERY PARTNER</p>
+        <h2>Fresh groceries,<br>happy <span>homes.</span></h2>
+        <p class="welcome-sub">Everything you need, delivered with care.</p>
+      </div>
+      <div class="welcome-art">🥬</div>
+    </div>
+
+    <div class="search-box">
+      <span>🔍</span>
+      <input id="searchInput" type="search" placeholder="Search groceries, fruits, milk..." oninput="renderProducts()">
+    </div>
+
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">SHOP BY</p>
+        <h2>Categories</h2>
       </div>
     </div>
-    <div id="categories" class="categories"></div>
-  </section>
+    <div id="categoryList" class="categories"></div>
 
-  <section class="section" id="catalogue">
-    <div class="section-head">
+    <div class="offer-banner">
       <div>
-        <small class="eyebrow">FRESH FROM OUR STORE</small>
-        <h2 id="productHeading">All grocery & kirana items</h2>
+        <span class="offer-tag">FRESH DEALS</span>
+        <h2>Good food.<br>Good prices.</h2>
+        <p>Everyday essentials for your family.</p>
       </div>
-      <small id="resultCount" class="muted"></small>
+      <div class="offer-art">🥑</div>
     </div>
-    <div id="products" class="products"></div>
-    <div id="noResults" class="empty hidden">
-      🔎
-      <h3>No products found</h3>
-      <p>Try another search.</p>
+
+    <div class="section-heading product-heading">
+      <div>
+        <p class="eyebrow">HANDPICKED FOR YOU</p>
+        <h2 id="productHeading">Popular products</h2>
+      </div>
+      <button class="text-button" onclick="clearCategory()">View all</button>
     </div>
+
+    <div id="productGrid" class="product-grid"></div>
   </section>
 
-  <section class="perks">
-    <span>🌿 <b>Fresh quality</b><small>Carefully selected</small></span>
-    <span>🚚 <b>Easy delivery</b><small>At your doorstep</small></span>
-    <span>🤝 <b>Local love</b><small>Shop closer to home</small></span>
+  <!-- CART -->
+  <section id="cartPage" class="page">
+    <div class="page-heading">
+      <p class="eyebrow">YOUR SHOPPING</p>
+      <h2>My Cart 🛒</h2>
+      <p>Everything you picked, in one place.</p>
+    </div>
+    <div id="cartContent"></div>
+  </section>
+
+  <!-- ORDERS -->
+  <section id="orderPage" class="page">
+    <div class="page-heading">
+      <p class="eyebrow">YOUR PURCHASES</p>
+      <h2>My Orders 📦</h2>
+      <p>Keep track of your grocery orders.</p>
+    </div>
+    <div id="ordersContent"></div>
+  </section>
+
+  <!-- ACCOUNT -->
+  <section id="accountPage" class="page">
+    <div class="page-heading">
+      <p class="eyebrow">WELCOME TO GRAMABASKET</p>
+      <h2>My Account 👋</h2>
+      <p>Your details and delivery preferences.</p>
+    </div>
+
+    <div class="account-card">
+      <div class="avatar">👤</div>
+      <div>
+        <h3 id="accountName">Guest Customer</h3>
+        <p id="accountPhone">Add your details below</p>
+      </div>
+    </div>
+
+    <div class="form-card">
+      <h3>Personal details</h3>
+      <label>Your name</label>
+      <input id="customerName" type="text" placeholder="Enter your name">
+      <label>Mobile number</label>
+      <input id="customerPhone" type="tel" maxlength="10" placeholder="10-digit mobile number">
+      <label>Delivery address</label>
+      <textarea id="customerAddress" rows="3" placeholder="House number, street, village / city, PIN code"></textarea>
+      <button class="primary-button full-button" onclick="saveAccount()">Save details</button>
+    </div>
+
+    <div class="info-card">
+      <span>🌿</span>
+      <div>
+        <h3>About Gramabasket</h3>
+        <p>Fresh groceries and everyday essentials for your home.</p>
+      </div>
+    </div>
+    <div class="info-card">
+      <span>💬</span>
+      <div>
+        <h3>Need help?</h3>
+        <p>Contact your local Gramabasket store for assistance.</p>
+      </div>
+    </div>
   </section>
 </main>
 
-<main id="cartPage" class="page">
-  <small class="eyebrow">YOUR SELECTION</small>
-  <h1>My basket</h1>
-  <p class="muted">Your fresh picks are waiting here.</p>
-  <div id="cartItems"></div>
-  <div id="cartSummary" class="summary"></div>
-</main>
-
-<main id="accountPage" class="page">
-  <small class="eyebrow">WELCOME TO GRAMABASKET</small>
-  <h1>My account</h1>
-  <p class="muted">Manage your profile and demo orders.</p>
-  <div id="accountPanel"></div>
-
-  <div class="links">
-    <button onclick="showTracking()">📦 <span>My orders & tracking</span> ›</button>
-    <button onclick="showAbout()">🌱 <span>About Gramabasket</span> ›</button>
-  </div>
-</main>
-
-<main id="trackingPage" class="page">
-  <small class="eyebrow">ORDER UPDATES</small>
-  <h1>My orders</h1>
-  <div id="trackingList"></div>
-</main>
-
-<footer>
-  <b>grama<strong>basket</strong></b>
-  <p>Freshness, every day. · College presentation demo</p>
-</footer>
-
+<!-- BOTTOM NAVIGATION -->
 <nav class="bottom-nav">
-  <button class="nav-item active" data-page="home" onclick="navigate('home')">
+  <button class="nav-item active" onclick="showPage('homePage',this)">
     <span>⌂</span><small>Home</small>
   </button>
-  <button class="nav-item" data-page="cart" onclick="navigate('cart')">
+  <button class="nav-item" onclick="showPage('cartPage',this)">
     <span>🛒<i id="cartCount">0</i></span><small>Cart</small>
   </button>
-  <button class="nav-item" data-page="account" onclick="navigate('account')">
+  <button class="nav-item" onclick="showPage('orderPage',this)">
+    <span>📦</span><small>Order</small>
+  </button>
+  <button class="nav-item" onclick="showPage('accountPage',this)">
     <span>♙</span><small>Account</small>
   </button>
 </nav>
 
-<div id="backdrop" class="backdrop hidden" onclick="closeModal()"></div>
+<!-- CHECKOUT MODAL -->
+<div id="checkoutModal" class="modal">
+  <div class="modal-box">
+    <button class="close-button" onclick="closeCheckout()">✕</button>
+    <p class="eyebrow">ALMOST THERE</p>
+    <h2>Place your order</h2>
+    <div id="checkoutSummary"></div>
+    <label>Customer name</label>
+    <input id="checkoutName" placeholder="Your name">
+    <label>Mobile number</label>
+    <input id="checkoutPhone" type="tel" maxlength="10" placeholder="10-digit mobile number">
+    <label>Delivery address</label>
+    <textarea id="checkoutAddress" rows="3" placeholder="Full house address and PIN code"></textarea>
+    <label>Payment method</label>
+    <select id="paymentMethod">
+      <option value="Cash on Delivery">Cash on Delivery</option>
+      <option value="UPI on delivery">UPI on delivery</option>
+    </select>
+    <button class="primary-button full-button" onclick="placeOrder()">Confirm order</button>
+  </div>
+</div>
 
-<section id="modal" class="modal hidden">
-  <button class="close" onclick="closeModal()">×</button>
-  <div id="modalBody"></div>
-</section>
+<!-- ADDRESS MODAL -->
+<div id="addressModal" class="modal">
+  <div class="modal-box">
+    <button class="close-button" onclick="closeAddress()">✕</button>
+    <p class="eyebrow">DELIVERY LOCATION</p>
+    <h2>Where should we deliver?</h2>
+    <textarea id="locationInput" rows="3" placeholder="Enter your house address, village / city and PIN code"></textarea>
+    <button class="primary-button full-button" onclick="saveLocation()">Save location</button>
+  </div>
+</div>
 
-<div id="toast" class="toast hidden"></div>
+<div id="toast" class="toast"></div>
 
 <script src="app.js"></script>
 </body>
