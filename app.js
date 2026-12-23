@@ -1,162 +1,869 @@
 
+// ===================================
+// GRAMABASKET ONLINE GROCERY APP
+// ===================================
+
+// ADD OR EDIT PRODUCTS HERE
+
 const products = [
-  {id:1,name:"Tomatoes",price:30,emoji:"🍅"},
-  {id:2,name:"Potatoes",price:28,emoji:"🥔"},
-  {id:3,name:"Carrots",price:40,emoji:"🥕"},
-  {id:4,name:"Apples",price:120,emoji:"🍎"},
-  {id:5,name:"Bananas",price:50,emoji:"🍌"},
-  {id:6,name:"Mangoes",price:90,emoji:"🥭"},
-  {id:7,name:"Milk",price:30,emoji:"🥛"},
-  {id:8,name:"Rice",price:70,emoji:"🍚"}
+{id:1,name:"Tomatoes",category:"Vegetables",price:30,unit:"500 g",emoji:"🍅"},
+{id:2,name:"Potatoes",category:"Vegetables",price:28,unit:"1 kg",emoji:"🥔"},
+{id:3,name:"Onions",category:"Vegetables",price:35,unit:"1 kg",emoji:"🧅"},
+{id:4,name:"Carrots",category:"Vegetables",price:40,unit:"500 g",emoji:"🥕"},
+{id:5,name:"Spinach",category:"Vegetables",price:25,unit:"1 bunch",emoji:"🥬"},
+{id:6,name:"Cauliflower",category:"Vegetables",price:45,unit:"1 piece",emoji:"🥦"},
+{id:7,name:"Apples",category:"Fruits",price:120,unit:"1 kg",emoji:"🍎"},
+{id:8,name:"Bananas",category:"Fruits",price:50,unit:"1 dozen",emoji:"🍌"},
+{id:9,name:"Mangoes",category:"Fruits",price:90,unit:"500 g",emoji:"🥭"},
+{id:10,name:"Oranges",category:"Fruits",price:80,unit:"1 kg",emoji:"🍊"},
+{id:11,name:"Grapes",category:"Fruits",price:75,unit:"500 g",emoji:"🍇"},
+{id:12,name:"Watermelon",category:"Fruits",price:55,unit:"1 piece",emoji:"🍉"},
+{id:13,name:"Milk",category:"Dairy",price:30,unit:"500 ml",emoji:"🥛"},
+{id:14,name:"Curd",category:"Dairy",price:35,unit:"500 g",emoji:"🥣"},
+{id:15,name:"Paneer",category:"Dairy",price:95,unit:"200 g",emoji:"🧀"},
+{id:16,name:"Butter",category:"Dairy",price:58,unit:"100 g",emoji:"🧈"},
+{id:17,name:"Rice",category:"Staples",price:70,unit:"1 kg",emoji:"🍚"},
+{id:18,name:"Toor Dal",category:"Staples",price:110,unit:"1 kg",emoji:"🫘"},
+{id:19,name:"Wheat Flour",category:"Staples",price:48,unit:"1 kg",emoji:"🌾"},
+{id:20,name:"Cooking Oil",category:"Staples",price:145,unit:"1 L",emoji:"🫗"},
+{id:21,name:"Sugar",category:"Staples",price:45,unit:"1 kg",emoji:"🍚"},
+{id:22,name:"Tea Powder",category:"Beverages",price:85,unit:"250 g",emoji:"🍵"},
+{id:23,name:"Orange Juice",category:"Beverages",price:65,unit:"1 L",emoji:"🧃"},
+{id:24,name:"Biscuits",category:"Snacks",price:25,unit:"1 pack",emoji:"🍪"},
+{id:25,name:"Potato Chips",category:"Snacks",price:20,unit:"1 pack",emoji:"🍟"},
+{id:26,name:"Bread",category:"Bakery",price:40,unit:"1 pack",emoji:"🍞"},
+{id:27,name:"Eggs",category:"Dairy",price:75,unit:"6 pieces",emoji:"🥚"},
+{id:28,name:"Coconut",category:"Vegetables",price:35,unit:"1 piece",emoji:"🥥"}
 ];
 
-let cart = [];
-let orders = JSON.parse(localStorage.getItem("orders") || "[]");
-let customer = JSON.parse(localStorage.getItem("customer") || "null");
+const categories = [
+["All","🛍️"],
+["Vegetables","🥦"],
+["Fruits","🍎"],
+["Dairy","🥛"],
+["Staples","🌾"],
+["Snacks","🍪"],
+["Beverages","🧃"],
+["Bakery","🍞"]
+];
 
-function showProducts() {
-  document.getElementById("products").innerHTML =
-    products.map(p => `
-      <div class="product">
-        <div class="emoji">${p.emoji}</div>
-        <h3>${p.name}</h3>
-        <p>₹${p.price}</p>
-        <button onclick="addToCart(${p.id})">Add to Cart</button>
+let activeCategory = "All";
+
+let cart = JSON.parse(localStorage.getItem("gb_cart") || "{}");
+
+let customer = JSON.parse(localStorage.getItem("gb_customer") || "null");
+
+let orders = JSON.parse(localStorage.getItem("gb_orders") || "[]");
+
+const $ = id => document.getElementById(id);
+
+const cash = n => "₹" + Number(n).toFixed(0);
+
+const safe = s => String(s ?? "").replace(/[&<>"']/g,c=>({
+"&":"&amp;",
+"<":"&lt;",
+">":"&gt;",
+'"':"&quot;",
+"'":"&#39;"
+}[c]));
+
+// SAVE DATA
+
+function save() {
+  localStorage.setItem("gb_cart",JSON.stringify(cart));
+  localStorage.setItem("gb_customer",JSON.stringify(customer));
+  localStorage.setItem("gb_orders",JSON.stringify(orders));
+}
+
+// NOTIFICATION
+
+function toast(s) {
+  $("toast").textContent = s;
+  $("toast").classList.remove("hidden");
+
+  clearTimeout(toast.t);
+
+  toast.t = setTimeout(() => {
+    $("toast").classList.add("hidden");
+  },2100);
+}
+
+// PAGE NAVIGATION
+
+function navigate(page) {
+
+  document.querySelectorAll(".page").forEach(x =>
+    x.classList.remove("active")
+  );
+
+  $(page + "Page").classList.add("active");
+
+  document.querySelectorAll(".nav-item").forEach(x =>
+    x.classList.toggle("active",x.dataset.page === page)
+  );
+
+  if(page === "cart") renderCart();
+
+  if(page === "account") renderAccount();
+
+  scrollTo({top:0,behavior:"smooth"});
+}
+
+// CATEGORIES
+
+function renderCategories() {
+
+  $("categories").innerHTML = categories.map(([name,emoji]) => `
+    <button class="category ${activeCategory === name ? "active" : ""}"
+      data-cat="${name}">
+      <span>${emoji}</span>${name}
+    </button>
+  `).join("");
+
+  document.querySelectorAll("[data-cat]").forEach(b => {
+
+    b.onclick = () => {
+      activeCategory = b.dataset.cat;
+      renderCategories();
+      renderProducts();
+    };
+
+  });
+}
+
+// SEARCH AND PRODUCTS
+
+function renderProducts() {
+
+  let q = $("searchInput").value.trim().toLowerCase();
+
+  let list = products.filter(p =>
+    (activeCategory === "All" || p.category === activeCategory) &&
+    (`${p.name} ${p.category}`.toLowerCase().includes(q))
+  );
+
+  $("productHeading").textContent =
+    q ? "Search results" :
+    activeCategory === "All" ? "Popular products" :
+    activeCategory;
+
+  $("resultCount").textContent = list.length + " items";
+
+  $("searchMessage").textContent = q
+    ? `Showing results for “${$("searchInput").value.trim()}”`
+    : "";
+
+  $("noResults").classList.toggle("hidden",!!list.length);
+
+  $("products").innerHTML = list.map(p => `
+    <article class="product">
+
+      <div class="photo">${p.emoji}</div>
+
+      <small>${p.category} · ${p.unit}</small>
+
+      <h3>${p.name}</h3>
+
+      <div class="product-foot">
+
+        <b class="price">${cash(p.price)}</b>
+
+        <button class="add" data-add="${p.id}">
+          + ADD
+        </button>
+
       </div>
-    `).join("");
+
+    </article>
+  `).join("");
+
+  document.querySelectorAll("[data-add]").forEach(b => {
+    b.onclick = () => add(+b.dataset.add);
+  });
+
 }
 
-function addToCart(id) {
-  const p = products.find(x => x.id === id);
-  cart.push(p);
-  updateCart();
-  alert(p.name + " added to cart!");
+// ADD TO CART
+
+function add(id) {
+
+  cart[id] = (cart[id] || 0) + 1;
+
+  save();
+
+  updateCount();
+
+  toast("Added to your basket");
 }
 
-function updateCart() {
-  document.getElementById("cartCount").innerText = cart.length;
+// CART COUNT
+
+function updateCount() {
+
+  $("cartCount").textContent =
+    Object.values(cart).reduce((a,b) => a+b,0);
+
 }
 
-function showCart() {
-  let total = cart.reduce((sum,p) => sum + p.price,0);
+// CART ITEMS
 
-  document.getElementById("content").innerHTML = `
-    <h2>Shopping Cart</h2>
-    ${cart.map(p => `<p>${p.emoji} ${p.name} - ₹${p.price}</p>`).join("")}
-    <h3>Total: ₹${total}</h3>
-    <button class="primary" onclick="checkout()">Checkout</button>
-  `;
+function entries() {
+
+  return Object.entries(cart)
+    .map(([id,qty]) => ({
+      p:products.find(x => x.id === +id),
+      qty
+    }))
+    .filter(x => x.p);
+
 }
+
+function subtotal() {
+
+  return entries().reduce(
+    (s,x) => s + x.p.price * x.qty,0
+  );
+
+}
+
+// CHANGE QUANTITY
+
+function qty(id,n) {
+
+  cart[id] = (cart[id] || 0) + n;
+
+  if(cart[id] <= 0) delete cart[id];
+
+  save();
+
+  updateCount();
+
+  renderCart();
+
+}
+
+// DISPLAY CART
+
+function renderCart() {
+
+  let list = entries();
+
+  $("cartItems").innerHTML = list.length
+
+    ? list.map(({p,qty}) => `
+
+      <div class="cart-row">
+
+        <div class="cart-emoji">${p.emoji}</div>
+
+        <div class="cart-info">
+          <b>${p.name}</b>
+          <small>${cash(p.price)} · ${p.unit}</small>
+        </div>
+
+        <div class="qty">
+
+          <button onclick="qty(${p.id},-1)">−</button>
+
+          <b>${qty}</b>
+
+          <button onclick="qty(${p.id},1)">+</button>
+
+        </div>
+
+      </div>
+
+    `).join("")
+
+    : `
+      <div class="empty">
+        🧺
+        <h3>Your basket is empty</h3>
+        <p>Choose fresh products from our store.</p>
+        <button class="primary" onclick="navigate('home')">
+          Explore products
+        </button>
+      </div>
+    `;
+
+  $("cartSummary").innerHTML = list.length
+
+    ? `
+      <div class="line">
+        <span>Subtotal</span>
+        <b>${cash(subtotal())}</b>
+      </div>
+
+      <div class="line">
+        <span>Delivery charge</span>
+        <b>₹20</b>
+      </div>
+
+      <div class="line total">
+        <span>Total</span>
+        <b>${cash(subtotal()+20)}</b>
+      </div>
+
+      <button class="primary wide" onclick="checkout()">
+        Proceed to checkout →
+      </button>
+
+      <p class="muted">Demo only. No payment is collected.</p>
+    `
+    : "";
+
+}
+
+// MODAL
+
+function openModal(html) {
+
+  $("modalBody").innerHTML = html;
+
+  $("backdrop").classList.remove("hidden");
+
+  $("modal").classList.remove("hidden");
+
+}
+
+function closeModal() {
+
+  $("backdrop").classList.add("hidden");
+
+  $("modal").classList.add("hidden");
+
+}
+
+// LOGIN
 
 function showLogin() {
-  document.getElementById("content").innerHTML = `
-    <h2>Customer Login</h2>
-    <input id="name" placeholder="Enter your name">
-    <input id="phone" placeholder="10-digit mobile number">
-    <button class="primary" onclick="login()">Login</button>
-  `;
-}
 
-function login() {
-  const name = document.getElementById("name").value;
-  const phone = document.getElementById("phone").value;
+  openModal(`
 
-  if (!name || !/^[0-9]{10}$/.test(phone)) {
-    alert("Enter your name and valid mobile number.");
-    return;
-  }
+    <small class="eyebrow">YOUR GRAMABASKET ACCOUNT</small>
 
-  customer = {name,phone};
-  localStorage.setItem("customer",JSON.stringify(customer));
-  alert("Login successful!");
-  showHome();
-}
+    <h2>Login / Create account</h2>
 
-function checkout() {
-  if (!customer) {
-    alert("Please login first.");
-    showLogin();
-    return;
-  }
+    <p class="muted">
+      Presentation demo: enter any name and a 10-digit mobile number.
+    </p>
 
-  if (!cart.length) {
-    alert("Your cart is empty.");
-    return;
-  }
+    <form id="loginForm">
 
-  document.getElementById("content").innerHTML = `
-    <h2>Delivery Details</h2>
-    <p>Customer: ${customer.name}</p>
-    <textarea id="address" placeholder="Enter delivery address"></textarea>
-    <button class="primary" onclick="placeOrder()">Place Demo Order</button>
-  `;
-}
+      <div class="field">
+        <label>Your name</label>
+        <input name="name" required placeholder="Enter your name">
+      </div>
 
-function placeOrder() {
-  const address = document.getElementById("address").value;
+      <div class="field">
+        <label>Mobile number</label>
+        <input name="phone" required pattern="[0-9]{10}"
+          maxlength="10" inputmode="numeric"
+          placeholder="10-digit mobile number">
+      </div>
 
-  if (!address.trim()) {
-    alert("Please enter delivery address.");
-    return;
-  }
+      <button class="primary wide">Continue</button>
 
-  const order = {
-    id: "GB" + Date.now(),
-    name: customer.name,
-    phone: customer.phone,
-    address,
-    items: [...cart],
-    total: cart.reduce((sum,p) => sum+p.price,0),
-    status: "Order Placed"
+    </form>
+
+  `);
+
+  $("loginForm").onsubmit = e => {
+
+    e.preventDefault();
+
+    let d = Object.fromEntries(new FormData(e.target));
+
+    customer = {
+      name:d.name.trim(),
+      phone:d.phone
+    };
+
+    save();
+
+    closeModal();
+
+    renderAccount();
+
+    toast("Welcome to Gramabasket!");
+
   };
 
-  orders.push(order);
-  localStorage.setItem("orders",JSON.stringify(orders));
-
-  cart = [];
-  updateCart();
-
-  document.getElementById("content").innerHTML = `
-    <h2>🎉 Order Placed Successfully!</h2>
-    <p>Order ID: ${order.id}</p>
-    <p>Total: ₹${order.total}</p>
-    <p>Your groceries are on the way!</p>
-  `;
 }
 
-function showAdmin() {
-  document.getElementById("content").innerHTML = `
-    <h2>Admin Dashboard</h2>
-    <h3>Total Orders: ${orders.length}</h3>
-    ${orders.map(o => `
-      <div class="product">
-        <p>Order ID: ${o.id}</p>
-        <p>Customer: ${o.name}</p>
-        <p>Amount: ₹${o.total}</p>
-        <p>Status: ${o.status}</p>
-        <select onchange="changeStatus('${o.id}',this.value)">
-          <option>Order Placed</option>
-          <option>Confirmed</option>
-          <option>Out for Delivery</option>
-          <option>Delivered</option>
+// ACCOUNT
+
+function renderAccount() {
+
+  $("accountPanel").innerHTML = customer
+
+    ? `
+      <div class="profile">
+
+        <div class="avatar">👤</div>
+
+        <div>
+          <h3>${safe(customer.name)}</h3>
+          <p>+91 ${safe(customer.phone)}</p>
+        </div>
+
+        <button class="add" onclick="logout()">Log out</button>
+
+      </div>
+    `
+
+    : `
+      <div class="profile">
+
+        <div class="avatar">👋</div>
+
+        <div>
+          <h3>Welcome, shopper!</h3>
+          <p>Login to place and track demo orders.</p>
+        </div>
+
+        <button class="primary" onclick="showLogin()">Login</button>
+
+      </div>
+    `;
+
+}
+
+function logout() {
+
+  customer = null;
+
+  save();
+
+  renderAccount();
+
+  toast("Logged out");
+
+}
+
+// CHECKOUT
+
+function checkout() {
+
+  if(!entries().length)
+    return toast("Your basket is empty");
+
+  if(!customer)
+    return showLogin();
+
+  openModal(`
+
+    <small class="eyebrow">ONE LAST STEP</small>
+
+    <h2>Delivery details</h2>
+
+    <p class="muted">
+      Demo checkout only. No real payment or delivery.
+    </p>
+
+    <form id="checkoutForm">
+
+      <div class="field">
+        <label>Customer name</label>
+        <input name="name" required value="${safe(customer.name)}">
+      </div>
+
+      <div class="field">
+        <label>Mobile number</label>
+        <input name="phone" required pattern="[0-9]{10}"
+          maxlength="10" value="${safe(customer.phone)}">
+      </div>
+
+      <div class="field">
+        <label>Delivery address</label>
+        <textarea name="address" required
+          placeholder="House number, street, area, city"></textarea>
+      </div>
+
+      <div class="field">
+        <label>Payment method</label>
+        <select name="payment">
+          <option>Cash on delivery (demo)</option>
+          <option>UPI (demo only)</option>
         </select>
       </div>
-    `).join("")}
+
+      <div class="line total">
+        <span>Total</span>
+        <b>${cash(subtotal()+20)}</b>
+      </div>
+
+      <button class="primary wide">
+        Place demo order
+      </button>
+
+    </form>
+
+  `);
+
+  $("checkoutForm").onsubmit = e => {
+
+    e.preventDefault();
+
+    let d = Object.fromEntries(new FormData(e.target));
+
+    orders.unshift({
+
+      id:"GB" + Date.now().toString().slice(-7),
+
+      name:d.name,
+
+      phone:d.phone,
+
+      address:d.address,
+
+      payment:d.payment,
+
+      items:entries().map(x => ({
+        name:x.p.name,
+        qty:x.qty,
+        price:x.p.price,
+        emoji:x.p.emoji
+      })),
+
+      total:subtotal()+20,
+
+      status:"Order placed",
+
+      date:new Date().toLocaleString()
+
+    });
+
+    customer = {
+      name:d.name,
+      phone:d.phone
+    };
+
+    cart = {};
+
+    save();
+
+    updateCount();
+
+    closeModal();
+
+    showTracking();
+
+    toast("Demo order placed successfully!");
+
+  };
+
+}
+
+// ORDER TRACKING
+
+function orderHtml(o) {
+
+  let states = [
+    "Order placed",
+    "Confirmed",
+    "Out for delivery",
+    "Delivered"
+  ];
+
+  let idx = states.indexOf(o.status);
+
+  return `
+
+    <div class="order">
+
+      <div style="display:flex;justify-content:space-between;gap:8px">
+
+        <h3>${o.id}</h3>
+
+        <span class="status">${o.status}</span>
+
+      </div>
+
+      <p class="muted">
+        ${safe(o.date)} ·
+        ${o.items.map(i => safe(i.name)+" × "+i.qty).join(", ")}
+      </p>
+
+      <div class="track">
+
+        ${states.map((s,i) => `
+
+          <span class="step ${i<=idx ? "done" : ""}">
+            <i></i>${s}
+          </span>
+
+        `).join("")}
+
+      </div>
+
+      <b>${cash(o.total)}</b>
+
+    </div>
+
   `;
+
 }
 
-function changeStatus(id,status) {
-  const order = orders.find(o => o.id === id);
-  if (order) {
-    order.status = status;
-    localStorage.setItem("orders",JSON.stringify(orders));
-    alert("Order status updated!");
-  }
+function showTracking() {
+
+  navigate("tracking");
+
+  let mine = customer
+    ? orders.filter(o => o.phone === customer.phone)
+    : [];
+
+  $("trackingList").innerHTML = mine.length
+
+    ? mine.map(orderHtml).join("")
+
+    : `
+      <div class="empty">
+        📦
+        <h3>No orders yet</h3>
+        <p>Place a demo order to see tracking here.</p>
+        <button class="primary" onclick="navigate('home')">
+          Start shopping
+        </button>
+      </div>
+    `;
+
 }
 
-function showHome() {
-  document.getElementById("content").innerHTML = "";
-  showProducts();
+// ADMIN DASHBOARD
+
+function showAdmin() {
+
+  navigate("admin");
+
+  $("adminPanel").innerHTML = `
+
+    <p class="muted">
+      Demo dashboard. Orders are saved in this browser only.
+    </p>
+
+    <div class="tabs">
+
+      <button class="active" id="ordersTab">
+        Orders (${orders.length})
+      </button>
+
+      <button id="productsTab">
+        Products (${products.length})
+      </button>
+
+    </div>
+
+    <div id="adminContent"></div>
+
+  `;
+
+  renderAdminOrders();
+
+  $("ordersTab").onclick = () => {
+    setTab("ordersTab");
+    renderAdminOrders();
+  };
+
+  $("productsTab").onclick = () => {
+
+    setTab("productsTab");
+
+    $("adminContent").innerHTML = `
+
+      <p class="muted">
+        To add or edit products, change the products array at the top of app.js.
+      </p>
+
+      <table class="table">
+
+        <tr>
+          <th>Product</th>
+          <th>Category</th>
+          <th>Price</th>
+        </tr>
+
+        ${products.map(p => `
+          <tr>
+            <td>${p.emoji} ${p.name}</td>
+            <td>${p.category}</td>
+            <td>${cash(p.price)}</td>
+          </tr>
+        `).join("")}
+
+      </table>
+
+    `;
+
+  };
+
 }
 
-showHome();
+function setTab(id) {
+
+  document.querySelectorAll(".tabs button").forEach(b =>
+    b.classList.remove("active")
+  );
+
+  $(id).classList.add("active");
+
+}
+
+function renderAdminOrders() {
+
+  $("adminContent").innerHTML = orders.length
+
+    ? `
+
+      <table class="table">
+
+        <tr>
+          <th>Order</th>
+          <th>Customer</th>
+          <th>Total</th>
+          <th>Status</th>
+        </tr>
+
+        ${orders.map(o => `
+
+          <tr>
+
+            <td>${o.id}</td>
+
+            <td>${safe(o.name)}</td>
+
+            <td>${cash(o.total)}</td>
+
+            <td>
+
+              <select data-status="${o.id}">
+
+                ${[
+                  "Order placed",
+                  "Confirmed",
+                  "Out for delivery",
+                  "Delivered"
+                ].map(s => `
+                  <option ${s===o.status ? "selected" : ""}>
+                    ${s}
+                  </option>
+                `).join("")}
+
+              </select>
+
+            </td>
+
+          </tr>
+
+        `).join("")}
+
+      </table>
+
+    `
+
+    : "<p class='muted'>No demo orders yet.</p>";
+
+  document.querySelectorAll("[data-status]").forEach(s => {
+
+    s.onchange = () => {
+
+      orders.find(o => o.id === s.dataset.status).status = s.value;
+
+      save();
+
+      toast("Order status updated");
+
+      renderAdminOrders();
+
+    };
+
+  });
+
+}
+
+// ABOUT
+
+function showAbout() {
+
+  openModal(`
+
+    <small class="eyebrow">OUR STORY</small>
+
+    <h2>About Gramabasket 🌱</h2>
+
+    <p class="muted">
+      Gramabasket is an online grocery store concept designed
+      to make everyday shopping simple. Discover fresh fruits,
+      vegetables and daily essentials in one convenient place.
+    </p>
+
+    <p class="muted">
+      College presentation prototype · Demo orders only.
+    </p>
+
+  `);
+
+}
+
+// LOCATION
+
+function editLocation() {
+
+  openModal(`
+
+    <small class="eyebrow">DELIVERY LOCATION</small>
+
+    <h2>Where should we deliver?</h2>
+
+    <div class="field">
+
+      <label>Your area / city</label>
+
+      <input id="locationInput"
+        placeholder="Enter your area or city"
+        value="${safe(localStorage.getItem("gb_location") || "")}">
+
+    </div>
+
+    <button class="primary wide" onclick="saveLocation()">
+      Save location
+    </button>
+
+  `);
+
+}
+
+function saveLocation() {
+
+  let value = $("locationInput").value.trim();
+
+  if(!value)
+    return toast("Enter your location");
+
+  localStorage.setItem("gb_location",value);
+
+  $("locationText").textContent = value;
+
+  closeModal();
+
+}
+
+// INITIALIZE APP
+
+$("searchInput").addEventListener("input",renderProducts);
+
+$("clearSearch").onclick = () => {
+  $("searchInput").value = "";
+  renderProducts();
+};
+
+$("locationText").textContent =
+  localStorage.getItem("gb_location") || "Your location";
+
+renderCategories();
+
+renderProducts();
+
+renderAccount();
+
+updateCount();
