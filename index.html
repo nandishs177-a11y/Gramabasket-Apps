@@ -1,87 +1,135 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GramaBasket - Your Local Kirana Store</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#176b3a">
+<title>Gramabasket | Fresh groceries</title>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="topbar">
-    <div class="brand">🛒 Grama<span>Basket</span></div>
-    <div class="location" onclick="changeLocation()">📍 <span id="locationText">Select location</span></div>
-  </header>
 
-  <main>
-    <section id="homePage" class="page active">
-      <div class="welcome">
-        <h1>Your neighbourhood kirana store, online!</h1>
-        <p>Groceries, snacks and daily essentials delivered to your door.</p>
-      </div>
+<header class="header">
+  <a class="brand" href="#" onclick="navigate('home')">
+    <b class="logo">g</b>
+    <span>grama<strong>basket</strong><small>FRESHNESS, EVERY DAY</small></span>
+  </a>
+  <button class="location" onclick="editLocation()">📍 <span id="locationText">Your location</span>⌄</button>
+  <button class="account-top" onclick="navigate('account')">👤</button>
+</header>
 
-      <input id="searchInput" class="search" type="search"
-        placeholder="Search rice, biscuits, soap, oil..." oninput="renderProducts()">
+<main id="homePage" class="page active">
+  <section class="welcome">
+    <div>
+      <small class="eyebrow">HELLO, GOOD DAY! 👋</small>
+      <h1>Freshness is<br><em>just around the corner.</em></h1>
+      <p>Your local kirana store online — groceries, snacks and daily essentials.</p>
+    </div>
+    <div class="hero-art">🥬 🍅 🥕<br>🍎 🥑 🍌</div>
+  </section>
 
-      <div class="section-heading">
+  <label class="search">
+    ⌕
+    <input id="searchInput" placeholder="Search rice, dal, biscuits, snacks, soap, oil..." type="search">
+    <button id="clearSearch">×</button>
+  </label>
+  <p id="searchMessage" class="muted"></p>
+
+  <section class="banner">
+    <div>
+      <small>FRESH PICKS FOR YOU</small>
+      <h2>Your kirana store.<br>Now online.</h2>
+      <p>Order everyday essentials from one place.</p>
+      <button onclick="document.getElementById('catalogue').scrollIntoView({behavior:'smooth'})">Explore groceries →</button>
+    </div>
+    <div class="banner-art">🥦<br>🍊🥑</div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <div>
+        <small class="eyebrow">BROWSE YOUR FAVOURITES</small>
         <h2>Shop by category</h2>
       </div>
-      <div id="categoryList" class="categories"></div>
+    </div>
+    <div id="categories" class="categories"></div>
+  </section>
 
-      <div class="section-heading">
-        <h2 id="productHeading">All grocery items</h2>
-        <span id="productCount"></span>
+  <section class="section" id="catalogue">
+    <div class="section-head">
+      <div>
+        <small class="eyebrow">FRESH FROM OUR STORE</small>
+        <h2 id="productHeading">All grocery & kirana items</h2>
       </div>
-      <div id="productList" class="products"></div>
-    </section>
+      <small id="resultCount" class="muted"></small>
+    </div>
+    <div id="products" class="products"></div>
+    <div id="noResults" class="empty hidden">
+      🔎
+      <h3>No products found</h3>
+      <p>Try another search.</p>
+    </div>
+  </section>
 
-    <section id="cartPage" class="page">
-      <h2>🛒 Your Cart</h2>
-      <div id="cartItems"></div>
-      <div id="cartSummary" class="summary"></div>
-      <button class="primary-btn full" onclick="checkout()">Place Order</button>
-    </section>
+  <section class="perks">
+    <span>🌿 <b>Fresh quality</b><small>Carefully selected</small></span>
+    <span>🚚 <b>Easy delivery</b><small>At your doorstep</small></span>
+    <span>🤝 <b>Local love</b><small>Shop closer to home</small></span>
+  </section>
+</main>
 
-    <section id="accountPage" class="page">
-      <h2>My Account</h2>
-      <div class="panel">
-        <label>Your name</label>
-        <input id="customerName" placeholder="Enter your name">
-        <label>Mobile number</label>
-        <input id="customerPhone" type="tel" placeholder="Enter mobile number">
-        <label>Delivery address</label>
-        <textarea id="customerAddress" placeholder="House number, street, area"></textarea>
-        <button class="primary-btn full" onclick="saveAccount()">Save Details</button>
-      </div>
-      <div class="panel">
-        <h3>My latest order</h3>
-        <div id="latestOrder">No orders placed yet.</div>
-        <button class="secondary-btn full" onclick="showPage('trackingPage')">Track Order</button>
-      </div>
-    </section>
+<main id="cartPage" class="page">
+  <small class="eyebrow">YOUR SELECTION</small>
+  <h1>My basket</h1>
+  <p class="muted">Your fresh picks are waiting here.</p>
+  <div id="cartItems"></div>
+  <div id="cartSummary" class="summary"></div>
+</main>
 
-    <section id="trackingPage" class="page">
-      <h2>📦 Order Tracking</h2>
-      <div id="trackingDetails" class="panel">You have no orders yet.</div>
-    </section>
+<main id="accountPage" class="page">
+  <small class="eyebrow">WELCOME TO GRAMABASKET</small>
+  <h1>My account</h1>
+  <p class="muted">Manage your profile and demo orders.</p>
+  <div id="accountPanel"></div>
 
-    <section id="adminPage" class="page">
-      <h2>Admin - Demo Orders</h2>
-      <p class="muted">For presentation and demonstration only.</p>
-      <div id="adminOrders"></div>
-    </section>
-  </main>
+  <div class="links">
+    <button onclick="showTracking()">📦 <span>My orders & tracking</span> ›</button>
+    <button onclick="showAbout()">🌱 <span>About Gramabasket</span> ›</button>
+  </div>
+</main>
 
-  <nav class="bottom-nav">
-    <button onclick="showPage('homePage')" id="navHome" class="selected">🏠<small>Home</small></button>
-    <button onclick="showPage('cartPage')" id="navCart">🛒<small>Cart <b id="cartBadge">0</b></small></button>
-    <button onclick="showPage('trackingPage')" id="navTrack">📦<small>Orders</small></button>
-    <button onclick="showPage('accountPage')" id="navAccount">👤<small>Account</small></button>
-    <button onclick="showPage('adminPage')" id="navAdmin">⚙️<small>Admin</small></button>
-  </nav>
+<main id="trackingPage" class="page">
+  <small class="eyebrow">ORDER UPDATES</small>
+  <h1>My orders</h1>
+  <div id="trackingList"></div>
+</main>
 
-  <div id="toast" class="toast"></div>
-  <script src="app.js"></script>
+<footer>
+  <b>grama<strong>basket</strong></b>
+  <p>Freshness, every day. · College presentation demo</p>
+</footer>
+
+<nav class="bottom-nav">
+  <button class="nav-item active" data-page="home" onclick="navigate('home')">
+    <span>⌂</span><small>Home</small>
+  </button>
+  <button class="nav-item" data-page="cart" onclick="navigate('cart')">
+    <span>🛒<i id="cartCount">0</i></span><small>Cart</small>
+  </button>
+  <button class="nav-item" data-page="account" onclick="navigate('account')">
+    <span>♙</span><small>Account</small>
+  </button>
+</nav>
+
+<div id="backdrop" class="backdrop hidden" onclick="closeModal()"></div>
+
+<section id="modal" class="modal hidden">
+  <button class="close" onclick="closeModal()">×</button>
+  <div id="modalBody"></div>
+</section>
+
+<div id="toast" class="toast hidden"></div>
+
+<script src="app.js"></script>
 </body>
 </html>
-
