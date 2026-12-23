@@ -36,16 +36,174 @@ const products = [
 {id:28,name:"Coconut",category:"Vegetables",price:35,unit:"1 piece",emoji:"🥥"}
 ];
 
-const categories = [
-["All","🛍️"],
-["Vegetables","🥦"],
-["Fruits","🍎"],
-["Dairy","🥛"],
-["Staples","🌾"],
-["Snacks","🍪"],
-["Beverages","🧃"],
-["Bakery","🍞"]
+
+// ========================================
+// GRAMABASKET - COMPLETE GROCERY CATALOGUE
+// ========================================
+
+// All prices are indicative demo prices in INR.
+// Change the prices according to your local market.
+
+const products = [
+
+  // VEGETABLES
+  {id:1,name:"Tomato",category:"Vegetables",price:30,unit:"500 g",emoji:"🍅"},
+  {id:2,name:"Potato",category:"Vegetables",price:30,unit:"1 kg",emoji:"🥔"},
+  {id:3,name:"Onion",category:"Vegetables",price:35,unit:"1 kg",emoji:"🧅"},
+  {id:4,name:"Carrot",category:"Vegetables",price:40,unit:"500 g",emoji:"🥕"},
+  {id:5,name:"Cabbage",category:"Vegetables",price:30,unit:"1 piece",emoji:"🥬"},
+  {id:6,name:"Cauliflower",category:"Vegetables",price:40,unit:"1 piece",emoji:"🥦"},
+  {id:7,name:"Brinjal",category:"Vegetables",price:35,unit:"500 g",emoji:"🍆"},
+  {id:8,name:"Green Chilli",category:"Vegetables",price:15,unit:"100 g",emoji:"🌶️"},
+  {id:9,name:"Cucumber",category:"Vegetables",price:30,unit:"500 g",emoji:"🥒"},
+  {id:10,name:"Ladies Finger",category:"Vegetables",price:35,unit:"500 g",emoji:"🥒"},
+  {id:11,name:"Beans",category:"Vegetables",price:45,unit:"500 g",emoji:"🫛"},
+  {id:12,name:"Beetroot",category:"Vegetables",price:35,unit:"500 g",emoji:"🫜"},
+  {id:13,name:"Radish",category:"Vegetables",price:25,unit:"500 g",emoji:"🥕"},
+  {id:14,name:"Drumstick",category:"Vegetables",price:40,unit:"250 g",emoji:"🌿"},
+  {id:15,name:"Spinach",category:"Vegetables",price:20,unit:"1 bunch",emoji:"🥬"},
+  {id:16,name:"Coriander Leaves",category:"Vegetables",price:10,unit:"1 bunch",emoji:"🌿"},
+  {id:17,name:"Curry Leaves",category:"Vegetables",price:10,unit:"1 bunch",emoji:"🍃"},
+  {id:18,name:"Garlic",category:"Vegetables",price:40,unit:"250 g",emoji:"🧄"},
+  {id:19,name:"Ginger",category:"Vegetables",price:30,unit:"250 g",emoji:"🫚"},
+  {id:20,name:"Capsicum",category:"Vegetables",price:35,unit:"250 g",emoji:"🫑"},
+
+  // FRUITS
+  {id:21,name:"Apple",category:"Fruits",price:120,unit:"1 kg",emoji:"🍎"},
+  {id:22,name:"Banana",category:"Fruits",price:50,unit:"1 dozen",emoji:"🍌"},
+  {id:23,name:"Orange",category:"Fruits",price:80,unit:"1 kg",emoji:"🍊"},
+  {id:24,name:"Mango",category:"Fruits",price:100,unit:"1 kg",emoji:"🥭"},
+  {id:25,name:"Grapes",category:"Fruits",price:80,unit:"500 g",emoji:"🍇"},
+  {id:26,name:"Watermelon",category:"Fruits",price:60,unit:"1 piece",emoji:"🍉"},
+  {id:27,name:"Papaya",category:"Fruits",price:50,unit:"1 piece",emoji:"🍈"},
+  {id:28,name:"Pomegranate",category:"Fruits",price:140,unit:"1 kg",emoji:"🍎"},
+  {id:29,name:"Pineapple",category:"Fruits",price:60,unit:"1 piece",emoji:"🍍"},
+  {id:30,name:"Guava",category:"Fruits",price:60,unit:"1 kg",emoji:"🍐"},
+  {id:31,name:"Lemon",category:"Fruits",price:30,unit:"250 g",emoji:"🍋"},
+  {id:32,name:"Sweet Lime",category:"Fruits",price:70,unit:"1 kg",emoji:"🍊"},
+  {id:33,name:"Coconut",category:"Fruits",price:35,unit:"1 piece",emoji:"🥥"},
+
+  // DAIRY AND EGGS
+  {id:34,name:"Milk",category:"Dairy",price:30,unit:"500 ml",emoji:"🥛"},
+  {id:35,name:"Curd",category:"Dairy",price:35,unit:"500 g",emoji:"🥣"},
+  {id:36,name:"Butter",category:"Dairy",price:60,unit:"100 g",emoji:"🧈"},
+  {id:37,name:"Paneer",category:"Dairy",price:100,unit:"200 g",emoji:"🧀"},
+  {id:38,name:"Cheese",category:"Dairy",price:120,unit:"200 g",emoji:"🧀"},
+  {id:39,name:"Ghee",category:"Dairy",price:300,unit:"500 ml",emoji:"🫙"},
+  {id:40,name:"Eggs",category:"Dairy",price:75,unit:"6 pieces",emoji:"🥚"},
+  {id:41,name:"Buttermilk",category:"Dairy",price:20,unit:"200 ml",emoji:"🥛"},
+  {id:42,name:"Milk Powder",category:"Dairy",price:180,unit:"500 g",emoji:"🥛"},
+
+  // RICE AND GRAINS
+  {id:43,name:"Regular Rice",category:"Rice & Grains",price:60,unit:"1 kg",emoji:"🍚"},
+  {id:44,name:"Basmati Rice",category:"Rice & Grains",price:120,unit:"1 kg",emoji:"🍚"},
+  {id:45,name:"Sona Masoori Rice",category:"Rice & Grains",price:75,unit:"1 kg",emoji:"🍚"},
+  {id:46,name:"Wheat Flour",category:"Rice & Grains",price:45,unit:"1 kg",emoji:"🌾"},
+  {id:47,name:"Ragi Flour",category:"Rice & Grains",price:50,unit:"1 kg",emoji:"🌾"},
+  {id:48,name:"Jowar Flour",category:"Rice & Grains",price:55,unit:"1 kg",emoji:"🌾"},
+  {id:49,name:"Maida",category:"Rice & Grains",price:40,unit:"1 kg",emoji:"🌾"},
+  {id:50,name:"Poha",category:"Rice & Grains",price:45,unit:"500 g",emoji:"🍚"},
+  {id:51,name:"Rava",category:"Rice & Grains",price:40,unit:"500 g",emoji:"🌾"},
+  {id:52,name:"Sabudana",category:"Rice & Grains",price:50,unit:"500 g",emoji:"⚪"},
+
+  // PULSES AND DAL
+  {id:53,name:"Toor Dal",category:"Pulses & Dal",price:120,unit:"1 kg",emoji:"🫘"},
+  {id:54,name:"Moong Dal",category:"Pulses & Dal",price:110,unit:"1 kg",emoji:"🫘"},
+  {id:55,name:"Chana Dal",category:"Pulses & Dal",price:85,unit:"1 kg",emoji:"🫘"},
+  {id:56,name:"Urad Dal",category:"Pulses & Dal",price:115,unit:"1 kg",emoji:"🫘"},
+  {id:57,name:"Masoor Dal",category:"Pulses & Dal",price:100,unit:"1 kg",emoji:"🫘"},
+  {id:58,name:"Kabuli Chana",category:"Pulses & Dal",price:110,unit:"1 kg",emoji:"🫘"},
+  {id:59,name:"Rajma",category:"Pulses & Dal",price:130,unit:"1 kg",emoji:"🫘"},
+  {id:60,name:"Green Gram",category:"Pulses & Dal",price:110,unit:"1 kg",emoji:"🫘"},
+
+  // OIL AND GHEE
+  {id:61,name:"Sunflower Oil",category:"Oil & Ghee",price:150,unit:"1 litre",emoji:"🫗"},
+  {id:62,name:"Groundnut Oil",category:"Oil & Ghee",price:190,unit:"1 litre",emoji:"🫙"},
+  {id:63,name:"Coconut Oil",category:"Oil & Ghee",price:180,unit:"1 litre",emoji:"🥥"},
+  {id:64,name:"Mustard Oil",category:"Oil & Ghee",price:160,unit:"1 litre",emoji:"🫗"},
+  {id:65,name:"Vanaspati",category:"Oil & Ghee",price:110,unit:"1 kg",emoji:"🫙"},
+
+  // SPICES AND MASALA
+  {id:66,name:"Turmeric Powder",category:"Spices",price:35,unit:"100 g",emoji:"🟡"},
+  {id:67,name:"Red Chilli Powder",category:"Spices",price:45,unit:"100 g",emoji:"🌶️"},
+  {id:68,name:"Coriander Powder",category:"Spices",price:35,unit:"100 g",emoji:"🌿"},
+  {id:69,name:"Cumin Seeds",category:"Spices",price:45,unit:"100 g",emoji:"🌱"},
+  {id:70,name:"Mustard Seeds",category:"Spices",price:25,unit:"100 g",emoji:"🌱"},
+  {id:71,name:"Black Pepper",category:"Spices",price:70,unit:"100 g",emoji:"⚫"},
+  {id:72,name:"Garam Masala",category:"Spices",price:55,unit:"100 g",emoji:"🫙"},
+  {id:73,name:"Sambar Powder",category:"Spices",price:50,unit:"100 g",emoji:"🫙"},
+  {id:74,name:"Salt",category:"Spices",price:25,unit:"1 kg",emoji:"🧂"},
+  {id:75,name:"Sugar",category:"Spices",price:45,unit:"1 kg",emoji:"🍚"},
+
+  // SNACKS
+  {id:76,name:"Biscuits",category:"Snacks",price:20,unit:"1 pack",emoji:"🍪"},
+  {id:77,name:"Potato Chips",category:"Snacks",price:20,unit:"1 pack",emoji:"🍟"},
+  {id:78,name:"Namkeen",category:"Snacks",price:40,unit:"200 g",emoji:"🥨"},
+  {id:79,name:"Chocolate",category:"Snacks",price:30,unit:"1 bar",emoji:"🍫"},
+  {id:80,name:"Popcorn",category:"Snacks",price:40,unit:"1 pack",emoji:"🍿"},
+  {id:81,name:"Noodles",category:"Snacks",price:15,unit:"1 pack",emoji:"🍜"},
+  {id:82,name:"Peanut",category:"Snacks",price:40,unit:"250 g",emoji:"🥜"},
+  {id:83,name:"Corn Flakes",category:"Snacks",price:120,unit:"250 g",emoji:"🥣"},
+
+  // BEVERAGES
+  {id:84,name:"Tea Powder",category:"Beverages",price:90,unit:"250 g",emoji:"🍵"},
+  {id:85,name:"Coffee Powder",category:"Beverages",price:130,unit:"200 g",emoji:"☕"},
+  {id:86,name:"Orange Juice",category:"Beverages",price:70,unit:"1 litre",emoji:"🧃"},
+  {id:87,name:"Soft Drink",category:"Beverages",price:40,unit:"750 ml",emoji:"🥤"},
+  {id:88,name:"Mineral Water",category:"Beverages",price:20,unit:"1 litre",emoji:"💧"},
+  {id:89,name:"Health Drink",category:"Beverages",price:220,unit:"500 g",emoji:"🥛"},
+
+  // BAKERY
+  {id:90,name:"Bread",category:"Bakery",price:40,unit:"1 pack",emoji:"🍞"},
+  {id:91,name:"Bun",category:"Bakery",price:30,unit:"1 pack",emoji:"🥯"},
+  {id:92,name:"Cake",category:"Bakery",price:60,unit:"1 pack",emoji:"🍰"},
+  {id:93,name:"Rusk",category:"Bakery",price:50,unit:"200 g",emoji:"🍞"},
+
+  // DRY FRUITS
+  {id:94,name:"Almonds",category:"Dry Fruits",price:180,unit:"250 g",emoji:"🌰"},
+  {id:95,name:"Cashews",category:"Dry Fruits",price:200,unit:"250 g",emoji:"🥜"},
+  {id:96,name:"Raisins",category:"Dry Fruits",price:90,unit:"250 g",emoji:"🍇"},
+  {id:97,name:"Walnuts",category:"Dry Fruits",price:220,unit:"250 g",emoji:"🌰"},
+  {id:98,name:"Dates",category:"Dry Fruits",price:120,unit:"250 g",emoji:"🌴"},
+
+  // PERSONAL CARE
+  {id:99,name:"Bath Soap",category:"Personal Care",price:40,unit:"1 piece",emoji:"🧼"},
+  {id:100,name:"Shampoo",category:"Personal Care",price:110,unit:"180 ml",emoji:"🧴"},
+  {id:101,name:"Toothpaste",category:"Personal Care",price:60,unit:"100 g",emoji:"🪥"},
+  {id:102,name:"Toothbrush",category:"Personal Care",price:30,unit:"1 piece",emoji:"🪥"},
+  {id:103,name:"Hair Oil",category:"Personal Care",price:90,unit:"200 ml",emoji:"🧴"},
+  {id:104,name:"Face Wash",category:"Personal Care",price:120,unit:"100 g",emoji:"🧴"},
+
+  // CLEANING AND HOUSEHOLD
+  {id:105,name:"Washing Powder",category:"Household",price:100,unit:"1 kg",emoji:"🧺"},
+  {id:106,name:"Dishwash Liquid",category:"Household",price:90,unit:"500 ml",emoji:"🧽"},
+  {id:107,name:"Floor Cleaner",category:"Household",price:110,unit:"1 litre",emoji:"🧴"},
+  {id:108,name:"Toilet Cleaner",category:"Household",price:95,unit:"500 ml",emoji:"🧴"},
+  {id:109,name:"Garbage Bags",category:"Household",price:60,unit:"1 pack",emoji:"🗑️"},
+  {id:110,name:"Tissue Paper",category:"Household",price:50,unit:"1 pack",emoji:"🧻"}
 ];
+
+// ========================================
+// CATEGORY MENU
+// ========================================
+
+const categories = [
+  ["All","🛍️"],
+  ["Vegetables","🥦"],
+  ["Fruits","🍎"],
+  ["Dairy","🥛"],
+  ["Rice & Grains","🌾"],
+  ["Pulses & Dal","🫘"],
+  ["Oil & Ghee","🫙"],
+  ["Spices","🌶️"],
+  ["Snacks","🍪"],
+  ["Beverages","🧃"],
+  ["Bakery","🍞"],
+  ["Dry Fruits","🥜"],
+  ["Personal Care","🧴"],
+  ["Household","🧹"]
+];
+
 
 let activeCategory = "All";
 
