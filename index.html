@@ -1,0 +1,42 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gramabasket - Online Grocery</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h2>🛒 GramaBasket</h2>
+  <nav>
+    <button onclick="showHome()">Home</button>
+    <button onclick="showLogin()">Login</button>
+    <button onclick="showCart()">Cart 🛒 (<span id="cartCount">0</span>)</button>
+    <button onclick="showAdmin()">Admin</button>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1>Fresh Groceries at Your Doorstep</h1>
+  <p>Shop fresh fruits, vegetables and daily essentials.</p>
+  <button onclick="showProducts()">Shop Now</button>
+</section>
+
+<main>
+  <h2>Our Products</h2>
+  <div id="products" class="product-grid"></div>
+  <section id="content"></section>
+</main>
+
+<footer>
+  <h3>GramaBasket</h3>
+  <p>Freshness at your doorstep.</p>
+  <p>© 2026 Gramabasket Demo</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
