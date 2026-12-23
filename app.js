@@ -1,1027 +1,472 @@
 
-// ===================================
-// GRAMABASKET ONLINE GROCERY APP
-// ===================================
-
-// ADD OR EDIT PRODUCTS HERE
-
-const products = [
-{id:1,name:"Tomatoes",category:"Vegetables",price:30,unit:"500 g",emoji:"🍅"},
-{id:2,name:"Potatoes",category:"Vegetables",price:28,unit:"1 kg",emoji:"🥔"},
-{id:3,name:"Onions",category:"Vegetables",price:35,unit:"1 kg",emoji:"🧅"},
-{id:4,name:"Carrots",category:"Vegetables",price:40,unit:"500 g",emoji:"🥕"},
-{id:5,name:"Spinach",category:"Vegetables",price:25,unit:"1 bunch",emoji:"🥬"},
-{id:6,name:"Cauliflower",category:"Vegetables",price:45,unit:"1 piece",emoji:"🥦"},
-{id:7,name:"Apples",category:"Fruits",price:120,unit:"1 kg",emoji:"🍎"},
-{id:8,name:"Bananas",category:"Fruits",price:50,unit:"1 dozen",emoji:"🍌"},
-{id:9,name:"Mangoes",category:"Fruits",price:90,unit:"500 g",emoji:"🥭"},
-{id:10,name:"Oranges",category:"Fruits",price:80,unit:"1 kg",emoji:"🍊"},
-{id:11,name:"Grapes",category:"Fruits",price:75,unit:"500 g",emoji:"🍇"},
-{id:12,name:"Watermelon",category:"Fruits",price:55,unit:"1 piece",emoji:"🍉"},
-{id:13,name:"Milk",category:"Dairy",price:30,unit:"500 ml",emoji:"🥛"},
-{id:14,name:"Curd",category:"Dairy",price:35,unit:"500 g",emoji:"🥣"},
-{id:15,name:"Paneer",category:"Dairy",price:95,unit:"200 g",emoji:"🧀"},
-{id:16,name:"Butter",category:"Dairy",price:58,unit:"100 g",emoji:"🧈"},
-{id:17,name:"Rice",category:"Staples",price:70,unit:"1 kg",emoji:"🍚"},
-{id:18,name:"Toor Dal",category:"Staples",price:110,unit:"1 kg",emoji:"🫘"},
-{id:19,name:"Wheat Flour",category:"Staples",price:48,unit:"1 kg",emoji:"🌾"},
-{id:20,name:"Cooking Oil",category:"Staples",price:145,unit:"1 L",emoji:"🫗"},
-{id:21,name:"Sugar",category:"Staples",price:45,unit:"1 kg",emoji:"🍚"},
-{id:22,name:"Tea Powder",category:"Beverages",price:85,unit:"250 g",emoji:"🍵"},
-{id:23,name:"Orange Juice",category:"Beverages",price:65,unit:"1 L",emoji:"🧃"},
-{id:24,name:"Biscuits",category:"Snacks",price:25,unit:"1 pack",emoji:"🍪"},
-{id:25,name:"Potato Chips",category:"Snacks",price:20,unit:"1 pack",emoji:"🍟"},
-{id:26,name:"Bread",category:"Bakery",price:40,unit:"1 pack",emoji:"🍞"},
-{id:27,name:"Eggs",category:"Dairy",price:75,unit:"6 pieces",emoji:"🥚"},
-{id:28,name:"Coconut",category:"Vegetables",price:35,unit:"1 piece",emoji:"🥥"}
-];
-
-
-// ========================================
-// GRAMABASKET - COMPLETE GROCERY CATALOGUE
-// ========================================
-
-// All prices are indicative demo prices in INR.
-// Change the prices according to your local market.
-
-const products = [
-
-  // VEGETABLES
-  {id:1,name:"Tomato",category:"Vegetables",price:30,unit:"500 g",emoji:"🍅"},
-  {id:2,name:"Potato",category:"Vegetables",price:30,unit:"1 kg",emoji:"🥔"},
-  {id:3,name:"Onion",category:"Vegetables",price:35,unit:"1 kg",emoji:"🧅"},
-  {id:4,name:"Carrot",category:"Vegetables",price:40,unit:"500 g",emoji:"🥕"},
-  {id:5,name:"Cabbage",category:"Vegetables",price:30,unit:"1 piece",emoji:"🥬"},
-  {id:6,name:"Cauliflower",category:"Vegetables",price:40,unit:"1 piece",emoji:"🥦"},
-  {id:7,name:"Brinjal",category:"Vegetables",price:35,unit:"500 g",emoji:"🍆"},
-  {id:8,name:"Green Chilli",category:"Vegetables",price:15,unit:"100 g",emoji:"🌶️"},
-  {id:9,name:"Cucumber",category:"Vegetables",price:30,unit:"500 g",emoji:"🥒"},
-  {id:10,name:"Ladies Finger",category:"Vegetables",price:35,unit:"500 g",emoji:"🥒"},
-  {id:11,name:"Beans",category:"Vegetables",price:45,unit:"500 g",emoji:"🫛"},
-  {id:12,name:"Beetroot",category:"Vegetables",price:35,unit:"500 g",emoji:"🫜"},
-  {id:13,name:"Radish",category:"Vegetables",price:25,unit:"500 g",emoji:"🥕"},
-  {id:14,name:"Drumstick",category:"Vegetables",price:40,unit:"250 g",emoji:"🌿"},
-  {id:15,name:"Spinach",category:"Vegetables",price:20,unit:"1 bunch",emoji:"🥬"},
-  {id:16,name:"Coriander Leaves",category:"Vegetables",price:10,unit:"1 bunch",emoji:"🌿"},
-  {id:17,name:"Curry Leaves",category:"Vegetables",price:10,unit:"1 bunch",emoji:"🍃"},
-  {id:18,name:"Garlic",category:"Vegetables",price:40,unit:"250 g",emoji:"🧄"},
-  {id:19,name:"Ginger",category:"Vegetables",price:30,unit:"250 g",emoji:"🫚"},
-  {id:20,name:"Capsicum",category:"Vegetables",price:35,unit:"250 g",emoji:"🫑"},
-
-  // FRUITS
-  {id:21,name:"Apple",category:"Fruits",price:120,unit:"1 kg",emoji:"🍎"},
-  {id:22,name:"Banana",category:"Fruits",price:50,unit:"1 dozen",emoji:"🍌"},
-  {id:23,name:"Orange",category:"Fruits",price:80,unit:"1 kg",emoji:"🍊"},
-  {id:24,name:"Mango",category:"Fruits",price:100,unit:"1 kg",emoji:"🥭"},
-  {id:25,name:"Grapes",category:"Fruits",price:80,unit:"500 g",emoji:"🍇"},
-  {id:26,name:"Watermelon",category:"Fruits",price:60,unit:"1 piece",emoji:"🍉"},
-  {id:27,name:"Papaya",category:"Fruits",price:50,unit:"1 piece",emoji:"🍈"},
-  {id:28,name:"Pomegranate",category:"Fruits",price:140,unit:"1 kg",emoji:"🍎"},
-  {id:29,name:"Pineapple",category:"Fruits",price:60,unit:"1 piece",emoji:"🍍"},
-  {id:30,name:"Guava",category:"Fruits",price:60,unit:"1 kg",emoji:"🍐"},
-  {id:31,name:"Lemon",category:"Fruits",price:30,unit:"250 g",emoji:"🍋"},
-  {id:32,name:"Sweet Lime",category:"Fruits",price:70,unit:"1 kg",emoji:"🍊"},
-  {id:33,name:"Coconut",category:"Fruits",price:35,unit:"1 piece",emoji:"🥥"},
-
-  // DAIRY AND EGGS
-  {id:34,name:"Milk",category:"Dairy",price:30,unit:"500 ml",emoji:"🥛"},
-  {id:35,name:"Curd",category:"Dairy",price:35,unit:"500 g",emoji:"🥣"},
-  {id:36,name:"Butter",category:"Dairy",price:60,unit:"100 g",emoji:"🧈"},
-  {id:37,name:"Paneer",category:"Dairy",price:100,unit:"200 g",emoji:"🧀"},
-  {id:38,name:"Cheese",category:"Dairy",price:120,unit:"200 g",emoji:"🧀"},
-  {id:39,name:"Ghee",category:"Dairy",price:300,unit:"500 ml",emoji:"🫙"},
-  {id:40,name:"Eggs",category:"Dairy",price:75,unit:"6 pieces",emoji:"🥚"},
-  {id:41,name:"Buttermilk",category:"Dairy",price:20,unit:"200 ml",emoji:"🥛"},
-  {id:42,name:"Milk Powder",category:"Dairy",price:180,unit:"500 g",emoji:"🥛"},
-
-  // RICE AND GRAINS
-  {id:43,name:"Regular Rice",category:"Rice & Grains",price:60,unit:"1 kg",emoji:"🍚"},
-  {id:44,name:"Basmati Rice",category:"Rice & Grains",price:120,unit:"1 kg",emoji:"🍚"},
-  {id:45,name:"Sona Masoori Rice",category:"Rice & Grains",price:75,unit:"1 kg",emoji:"🍚"},
-  {id:46,name:"Wheat Flour",category:"Rice & Grains",price:45,unit:"1 kg",emoji:"🌾"},
-  {id:47,name:"Ragi Flour",category:"Rice & Grains",price:50,unit:"1 kg",emoji:"🌾"},
-  {id:48,name:"Jowar Flour",category:"Rice & Grains",price:55,unit:"1 kg",emoji:"🌾"},
-  {id:49,name:"Maida",category:"Rice & Grains",price:40,unit:"1 kg",emoji:"🌾"},
-  {id:50,name:"Poha",category:"Rice & Grains",price:45,unit:"500 g",emoji:"🍚"},
-  {id:51,name:"Rava",category:"Rice & Grains",price:40,unit:"500 g",emoji:"🌾"},
-  {id:52,name:"Sabudana",category:"Rice & Grains",price:50,unit:"500 g",emoji:"⚪"},
-
-  // PULSES AND DAL
-  {id:53,name:"Toor Dal",category:"Pulses & Dal",price:120,unit:"1 kg",emoji:"🫘"},
-  {id:54,name:"Moong Dal",category:"Pulses & Dal",price:110,unit:"1 kg",emoji:"🫘"},
-  {id:55,name:"Chana Dal",category:"Pulses & Dal",price:85,unit:"1 kg",emoji:"🫘"},
-  {id:56,name:"Urad Dal",category:"Pulses & Dal",price:115,unit:"1 kg",emoji:"🫘"},
-  {id:57,name:"Masoor Dal",category:"Pulses & Dal",price:100,unit:"1 kg",emoji:"🫘"},
-  {id:58,name:"Kabuli Chana",category:"Pulses & Dal",price:110,unit:"1 kg",emoji:"🫘"},
-  {id:59,name:"Rajma",category:"Pulses & Dal",price:130,unit:"1 kg",emoji:"🫘"},
-  {id:60,name:"Green Gram",category:"Pulses & Dal",price:110,unit:"1 kg",emoji:"🫘"},
-
-  // OIL AND GHEE
-  {id:61,name:"Sunflower Oil",category:"Oil & Ghee",price:150,unit:"1 litre",emoji:"🫗"},
-  {id:62,name:"Groundnut Oil",category:"Oil & Ghee",price:190,unit:"1 litre",emoji:"🫙"},
-  {id:63,name:"Coconut Oil",category:"Oil & Ghee",price:180,unit:"1 litre",emoji:"🥥"},
-  {id:64,name:"Mustard Oil",category:"Oil & Ghee",price:160,unit:"1 litre",emoji:"🫗"},
-  {id:65,name:"Vanaspati",category:"Oil & Ghee",price:110,unit:"1 kg",emoji:"🫙"},
-
-  // SPICES AND MASALA
-  {id:66,name:"Turmeric Powder",category:"Spices",price:35,unit:"100 g",emoji:"🟡"},
-  {id:67,name:"Red Chilli Powder",category:"Spices",price:45,unit:"100 g",emoji:"🌶️"},
-  {id:68,name:"Coriander Powder",category:"Spices",price:35,unit:"100 g",emoji:"🌿"},
-  {id:69,name:"Cumin Seeds",category:"Spices",price:45,unit:"100 g",emoji:"🌱"},
-  {id:70,name:"Mustard Seeds",category:"Spices",price:25,unit:"100 g",emoji:"🌱"},
-  {id:71,name:"Black Pepper",category:"Spices",price:70,unit:"100 g",emoji:"⚫"},
-  {id:72,name:"Garam Masala",category:"Spices",price:55,unit:"100 g",emoji:"🫙"},
-  {id:73,name:"Sambar Powder",category:"Spices",price:50,unit:"100 g",emoji:"🫙"},
-  {id:74,name:"Salt",category:"Spices",price:25,unit:"1 kg",emoji:"🧂"},
-  {id:75,name:"Sugar",category:"Spices",price:45,unit:"1 kg",emoji:"🍚"},
-
-  // SNACKS
-  {id:76,name:"Biscuits",category:"Snacks",price:20,unit:"1 pack",emoji:"🍪"},
-  {id:77,name:"Potato Chips",category:"Snacks",price:20,unit:"1 pack",emoji:"🍟"},
-  {id:78,name:"Namkeen",category:"Snacks",price:40,unit:"200 g",emoji:"🥨"},
-  {id:79,name:"Chocolate",category:"Snacks",price:30,unit:"1 bar",emoji:"🍫"},
-  {id:80,name:"Popcorn",category:"Snacks",price:40,unit:"1 pack",emoji:"🍿"},
-  {id:81,name:"Noodles",category:"Snacks",price:15,unit:"1 pack",emoji:"🍜"},
-  {id:82,name:"Peanut",category:"Snacks",price:40,unit:"250 g",emoji:"🥜"},
-  {id:83,name:"Corn Flakes",category:"Snacks",price:120,unit:"250 g",emoji:"🥣"},
-
-  // BEVERAGES
-  {id:84,name:"Tea Powder",category:"Beverages",price:90,unit:"250 g",emoji:"🍵"},
-  {id:85,name:"Coffee Powder",category:"Beverages",price:130,unit:"200 g",emoji:"☕"},
-  {id:86,name:"Orange Juice",category:"Beverages",price:70,unit:"1 litre",emoji:"🧃"},
-  {id:87,name:"Soft Drink",category:"Beverages",price:40,unit:"750 ml",emoji:"🥤"},
-  {id:88,name:"Mineral Water",category:"Beverages",price:20,unit:"1 litre",emoji:"💧"},
-  {id:89,name:"Health Drink",category:"Beverages",price:220,unit:"500 g",emoji:"🥛"},
-
-  // BAKERY
-  {id:90,name:"Bread",category:"Bakery",price:40,unit:"1 pack",emoji:"🍞"},
-  {id:91,name:"Bun",category:"Bakery",price:30,unit:"1 pack",emoji:"🥯"},
-  {id:92,name:"Cake",category:"Bakery",price:60,unit:"1 pack",emoji:"🍰"},
-  {id:93,name:"Rusk",category:"Bakery",price:50,unit:"200 g",emoji:"🍞"},
-
-  // DRY FRUITS
-  {id:94,name:"Almonds",category:"Dry Fruits",price:180,unit:"250 g",emoji:"🌰"},
-  {id:95,name:"Cashews",category:"Dry Fruits",price:200,unit:"250 g",emoji:"🥜"},
-  {id:96,name:"Raisins",category:"Dry Fruits",price:90,unit:"250 g",emoji:"🍇"},
-  {id:97,name:"Walnuts",category:"Dry Fruits",price:220,unit:"250 g",emoji:"🌰"},
-  {id:98,name:"Dates",category:"Dry Fruits",price:120,unit:"250 g",emoji:"🌴"},
-
-  // PERSONAL CARE
-  {id:99,name:"Bath Soap",category:"Personal Care",price:40,unit:"1 piece",emoji:"🧼"},
-  {id:100,name:"Shampoo",category:"Personal Care",price:110,unit:"180 ml",emoji:"🧴"},
-  {id:101,name:"Toothpaste",category:"Personal Care",price:60,unit:"100 g",emoji:"🪥"},
-  {id:102,name:"Toothbrush",category:"Personal Care",price:30,unit:"1 piece",emoji:"🪥"},
-  {id:103,name:"Hair Oil",category:"Personal Care",price:90,unit:"200 ml",emoji:"🧴"},
-  {id:104,name:"Face Wash",category:"Personal Care",price:120,unit:"100 g",emoji:"🧴"},
-
-  // CLEANING AND HOUSEHOLD
-  {id:105,name:"Washing Powder",category:"Household",price:100,unit:"1 kg",emoji:"🧺"},
-  {id:106,name:"Dishwash Liquid",category:"Household",price:90,unit:"500 ml",emoji:"🧽"},
-  {id:107,name:"Floor Cleaner",category:"Household",price:110,unit:"1 litre",emoji:"🧴"},
-  {id:108,name:"Toilet Cleaner",category:"Household",price:95,unit:"500 ml",emoji:"🧴"},
-  {id:109,name:"Garbage Bags",category:"Household",price:60,unit:"1 pack",emoji:"🗑️"},
-  {id:110,name:"Tissue Paper",category:"Household",price:50,unit:"1 pack",emoji:"🧻"}
-];
-
-// ========================================
-// CATEGORY MENU
-// ========================================
-
 const categories = [
-  ["All","🛍️"],
-  ["Vegetables","🥦"],
-  ["Fruits","🍎"],
-  ["Dairy","🥛"],
-  ["Rice & Grains","🌾"],
-  ["Pulses & Dal","🫘"],
-  ["Oil & Ghee","🫙"],
-  ["Spices","🌶️"],
-  ["Snacks","🍪"],
-  ["Beverages","🧃"],
-  ["Bakery","🍞"],
-  ["Dry Fruits","🥜"],
-  ["Personal Care","🧴"],
-  ["Household","🧹"]
+  "All", "Vegetables", "Fruits", "Rice & Atta", "Dal & Pulses",
+  "Oil & Ghee", "Spices", "Dairy", "Biscuits", "Chips & Snacks",
+  "Chocolates", "Beverages", "Bakery", "Breakfast",
+  "Dry Fruits", "Personal Care", "Household", "Pooja Items"
 ];
 
+// Format: name, category, price, unit, emoji
+const rawProducts = [
+  ["Tomato","Vegetables",30,"1 kg","🍅"],
+  ["Potato","Vegetables",35,"1 kg","🥔"],
+  ["Onion","Vegetables",40,"1 kg","🧅"],
+  ["Carrot","Vegetables",50,"1 kg","🥕"],
+  ["Beans","Vegetables",55,"500 g","🥬"],
+  ["Cabbage","Vegetables",35,"1 piece","🥬"],
+  ["Cauliflower","Vegetables",45,"1 piece","🥦"],
+  ["Brinjal","Vegetables",40,"500 g","🍆"],
+  ["Green Chilli","Vegetables",15,"100 g","🌶️"],
+  ["Cucumber","Vegetables",30,"500 g","🥒"],
+  ["Ginger","Vegetables",25,"100 g","🫚"],
+  ["Garlic","Vegetables",35,"100 g","🧄"],
+  ["Lemon","Vegetables",10,"2 pieces","🍋"],
+  ["Coriander Leaves","Vegetables",10,"1 bunch","🌿"],
+  ["Spinach","Vegetables",20,"1 bunch","🥬"],
 
-let activeCategory = "All";
+  ["Apple","Fruits",160,"1 kg","🍎"],
+  ["Banana","Fruits",60,"1 dozen","🍌"],
+  ["Orange","Fruits",100,"1 kg","🍊"],
+  ["Mango","Fruits",120,"1 kg","🥭"],
+  ["Papaya","Fruits",50,"1 piece","🍈"],
+  ["Watermelon","Fruits",40,"1 kg","🍉"],
+  ["Grapes","Fruits",90,"500 g","🍇"],
+  ["Pomegranate","Fruits",150,"1 kg","🍎"],
+  ["Guava","Fruits",70,"1 kg","🍐"],
+  ["Pineapple","Fruits",60,"1 piece","🍍"],
 
-let cart = JSON.parse(localStorage.getItem("gb_cart") || "{}");
+  ["Sona Masoori Rice","Rice & Atta",65,"1 kg","🍚"],
+  ["Basmati Rice","Rice & Atta",120,"1 kg","🍚"],
+  ["Kolam Rice","Rice & Atta",75,"1 kg","🍚"],
+  ["Wheat Flour","Rice & Atta",45,"1 kg","🌾"],
+  ["Maida","Rice & Atta",40,"1 kg","🌾"],
+  ["Ragi Flour","Rice & Atta",55,"1 kg","🌾"],
+  ["Rice Flour","Rice & Atta",45,"1 kg","🌾"],
+  ["Besan","Rice & Atta",80,"1 kg","🌾"],
+  ["Suji / Rava","Rice & Atta",45,"500 g","🌾"],
+  ["Poha","Rice & Atta",50,"500 g","🌾"],
+  ["Sabudana","Rice & Atta",60,"500 g","⚪"],
 
-let customer = JSON.parse(localStorage.getItem("gb_customer") || "null");
+  ["Toor Dal","Dal & Pulses",150,"1 kg","🫘"],
+  ["Moong Dal","Dal & Pulses",130,"1 kg","🫘"],
+  ["Chana Dal","Dal & Pulses",95,"1 kg","🫘"],
+  ["Urad Dal","Dal & Pulses",140,"1 kg","🫘"],
+  ["Masoor Dal","Dal & Pulses",110,"1 kg","🫘"],
+  ["Kabuli Chana","Dal & Pulses",120,"1 kg","🫘"],
+  ["Rajma","Dal & Pulses",140,"1 kg","🫘"],
+  ["Green Peas","Dal & Pulses",110,"1 kg","🫛"],
+  ["Groundnut","Dal & Pulses",130,"1 kg","🥜"],
+  ["Black Chana","Dal & Pulses",90,"1 kg","🫘"],
 
-let orders = JSON.parse(localStorage.getItem("gb_orders") || "[]");
+  ["Sunflower Oil","Oil & Ghee",160,"1 litre","🫗"],
+  ["Groundnut Oil","Oil & Ghee",190,"1 litre","🫗"],
+  ["Coconut Oil","Oil & Ghee",180,"500 ml","🥥"],
+  ["Mustard Oil","Oil & Ghee",170,"1 litre","🫗"],
+  ["Desi Ghee","Oil & Ghee",300,"500 ml","🧈"],
+  ["Vanaspati","Oil & Ghee",130,"500 g","🧈"],
 
-const $ = id => document.getElementById(id);
+  ["Turmeric Powder","Spices",35,"100 g","🟡"],
+  ["Red Chilli Powder","Spices",45,"100 g","🌶️"],
+  ["Coriander Powder","Spices",40,"100 g","🌿"],
+  ["Cumin Seeds","Spices",50,"100 g","🌱"],
+  ["Mustard Seeds","Spices",25,"100 g","🌱"],
+  ["Garam Masala","Spices",60,"100 g","🧂"],
+  ["Black Pepper","Spices",75,"100 g","⚫"],
+  ["Sambar Powder","Spices",55,"100 g","🍲"],
+  ["Kitchen Salt","Spices",25,"1 kg","🧂"],
+  ["Sugar","Spices",48,"1 kg","🍬"],
+  ["Jaggery","Spices",65,"1 kg","🟤"],
+  ["Tamarind","Spices",50,"250 g","🟤"],
 
-const cash = n => "₹" + Number(n).toFixed(0);
+  ["Milk","Dairy",30,"500 ml","🥛"],
+  ["Curd","Dairy",35,"500 g","🥣"],
+  ["Butter","Dairy",60,"100 g","🧈"],
+  ["Paneer","Dairy",100,"200 g","🧀"],
+  ["Cheese Slices","Dairy",120,"10 slices","🧀"],
+  ["Buttermilk","Dairy",15,"200 ml","🥛"],
+  ["Eggs","Dairy",75,"6 pieces","🥚"],
 
-const safe = s => String(s ?? "").replace(/[&<>"']/g,c=>({
-"&":"&amp;",
-"<":"&lt;",
-">":"&gt;",
-'"':"&quot;",
-"'":"&#39;"
-}[c]));
+  ["Marie Biscuits","Biscuits",30,"1 pack","🍪"],
+  ["Glucose Biscuits","Biscuits",10,"1 pack","🍪"],
+  ["Cream Biscuits","Biscuits",30,"1 pack","🍪"],
+  ["Good Day Biscuits","Biscuits",30,"1 pack","🍪"],
+  ["Parle-G","Biscuits",10,"1 pack","🍪"],
+  ["Digestive Biscuits","Biscuits",40,"1 pack","🍪"],
+  ["Salt Biscuits","Biscuits",20,"1 pack","🍘"],
+  ["Cookies","Biscuits",50,"1 pack","🍪"],
 
-// SAVE DATA
+  ["Potato Chips","Chips & Snacks",20,"1 pack","🍟"],
+  ["Banana Chips","Chips & Snacks",40,"1 pack","🍌"],
+  ["Mixture","Chips & Snacks",40,"200 g","🥜"],
+  ["Sev","Chips & Snacks",35,"200 g","🥨"],
+  ["Chakli","Chips & Snacks",50,"200 g","🥨"],
+  ["Murukku","Chips & Snacks",50,"200 g","🥨"],
+  ["Popcorn","Chips & Snacks",30,"1 pack","🍿"],
+  ["Namkeen","Chips & Snacks",35,"1 pack","🥜"],
+  ["Roasted Peanuts","Chips & Snacks",40,"200 g","🥜"],
+  ["Papad","Chips & Snacks",50,"1 pack","🫓"],
 
-function save() {
-  localStorage.setItem("gb_cart",JSON.stringify(cart));
-  localStorage.setItem("gb_customer",JSON.stringify(customer));
-  localStorage.setItem("gb_orders",JSON.stringify(orders));
+  ["Milk Chocolate","Chocolates",20,"1 piece","🍫"],
+  ["Dark Chocolate","Chocolates",80,"1 piece","🍫"],
+  ["Chocolate Wafer","Chocolates",20,"1 pack","🍫"],
+  ["Toffee","Chocolates",2,"1 piece","🍬"],
+  ["Candy","Chocolates",1,"1 piece","🍭"],
+
+  ["Tea Powder","Beverages",120,"250 g","🍵"],
+  ["Coffee Powder","Beverages",100,"100 g","☕"],
+  ["Soft Drink","Beverages",40,"750 ml","🥤"],
+  ["Fruit Juice","Beverages",30,"200 ml","🧃"],
+  ["Packaged Water","Beverages",20,"1 litre","💧"],
+  ["Lassi","Beverages",25,"200 ml","🥛"],
+  ["Energy Drink","Beverages",50,"1 can","🥤"],
+  ["Glucose Drink","Beverages",100,"500 g","🥤"],
+
+  ["Bread","Bakery",40,"1 loaf","🍞"],
+  ["Rusk","Bakery",40,"1 pack","🍞"],
+  ["Pav","Bakery",30,"1 pack","🥖"],
+  ["Cake","Bakery",50,"1 pack","🍰"],
+
+  ["Cornflakes","Breakfast",150,"500 g","🥣"],
+  ["Oats","Breakfast",120,"500 g","🥣"],
+  ["Jam","Breakfast",90,"500 g","🍓"],
+  ["Honey","Breakfast",150,"250 g","🍯"],
+  ["Peanut Butter","Breakfast",180,"340 g","🥜"],
+
+  ["Almonds","Dry Fruits",180,"250 g","🌰"],
+  ["Cashews","Dry Fruits",220,"250 g","🥜"],
+  ["Raisins","Dry Fruits",100,"250 g","🍇"],
+  ["Dates","Dry Fruits",120,"250 g","🌴"],
+
+  ["Bath Soap","Personal Care",40,"1 piece","🧼"],
+  ["Shampoo","Personal Care",120,"180 ml","🧴"],
+  ["Toothpaste","Personal Care",60,"1 tube","🪥"],
+  ["Toothbrush","Personal Care",25,"1 piece","🪥"],
+  ["Hair Oil","Personal Care",80,"100 ml","🧴"],
+  ["Face Wash","Personal Care",100,"1 tube","🧴"],
+  ["Sanitary Pads","Personal Care",90,"1 pack","🩷"],
+  ["Handwash","Personal Care",75,"250 ml","🧴"],
+
+  ["Washing Powder","Household",100,"1 kg","🧺"],
+  ["Dishwash Bar","Household",20,"1 piece","🧽"],
+  ["Dishwash Liquid","Household",90,"500 ml","🧴"],
+  ["Floor Cleaner","Household",100,"1 litre","🧹"],
+  ["Toilet Cleaner","Household",95,"500 ml","🧴"],
+  ["Garbage Bags","Household",60,"1 pack","🗑️"],
+  ["Scrub Pad","Household",20,"1 piece","🧽"],
+  ["Mosquito Repellent","Household",110,"1 pack","🦟"],
+  ["Matchbox","Household",2,"1 piece","🔥"],
+  ["Candles","Household",30,"1 pack","🕯️"],
+
+  ["Agarbatti","Pooja Items",30,"1 pack","🪔"],
+  ["Camphor","Pooja Items",40,"1 pack","🪔"],
+  ["Cotton Wicks","Pooja Items",25,"1 pack","🪔"],
+  ["Pooja Oil","Pooja Items",70,"500 ml","🪔"]
+];
+
+const products = rawProducts.map((p, i) => ({
+  id: i + 1,
+  name: p[0],
+  category: p[1],
+  price: p[2],
+  unit: p[3],
+  emoji: p[4]
+}));
+
+let selectedCategory = "All";
+let cart = JSON.parse(localStorage.getItem("gramabasket_cart") || "[]");
+let orders = JSON.parse(localStorage.getItem("gramabasket_orders") || "[]");
+let customer = JSON.parse(localStorage.getItem("gramabasket_customer") || "{}");
+
+function saveData() {
+  localStorage.setItem("gramabasket_cart", JSON.stringify(cart));
+  localStorage.setItem("gramabasket_orders", JSON.stringify(orders));
+  localStorage.setItem("gramabasket_customer", JSON.stringify(customer));
 }
 
-// NOTIFICATION
+function showPage(pageId) {
+  document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+  document.getElementById(pageId).classList.add("active");
 
-function toast(s) {
-  $("toast").textContent = s;
-  $("toast").classList.remove("hidden");
+  document.querySelectorAll(".bottom-nav button").forEach(b => b.classList.remove("selected"));
 
-  clearTimeout(toast.t);
+  const nav = {
+    homePage: "navHome",
+    cartPage: "navCart",
+    accountPage: "navAccount",
+    trackingPage: "navTrack",
+    adminPage: "navAdmin"
+  };
 
-  toast.t = setTimeout(() => {
-    $("toast").classList.add("hidden");
-  },2100);
+  document.getElementById(nav[pageId]).classList.add("selected");
+
+  if (pageId === "cartPage") renderCart();
+  if (pageId === "accountPage") renderAccount();
+  if (pageId === "trackingPage") renderTracking();
+  if (pageId === "adminPage") renderAdmin();
+
+  window.scrollTo(0, 0);
 }
-
-// PAGE NAVIGATION
-
-function navigate(page) {
-
-  document.querySelectorAll(".page").forEach(x =>
-    x.classList.remove("active")
-  );
-
-  $(page + "Page").classList.add("active");
-
-  document.querySelectorAll(".nav-item").forEach(x =>
-    x.classList.toggle("active",x.dataset.page === page)
-  );
-
-  if(page === "cart") renderCart();
-
-  if(page === "account") renderAccount();
-
-  scrollTo({top:0,behavior:"smooth"});
-}
-
-// CATEGORIES
 
 function renderCategories() {
-
-  $("categories").innerHTML = categories.map(([name,emoji]) => `
-    <button class="category ${activeCategory === name ? "active" : ""}"
-      data-cat="${name}">
-      <span>${emoji}</span>${name}
-    </button>
+  document.getElementById("categoryList").innerHTML = categories.map(c => `
+    <button class="category ${selectedCategory === c ? "active" : ""}"
+      onclick="selectCategory('${c}')">${c}</button>
   `).join("");
-
-  document.querySelectorAll("[data-cat]").forEach(b => {
-
-    b.onclick = () => {
-      activeCategory = b.dataset.cat;
-      renderCategories();
-      renderProducts();
-    };
-
-  });
 }
 
-// SEARCH AND PRODUCTS
+function selectCategory(category) {
+  selectedCategory = category;
+  renderCategories();
+  renderProducts();
+}
 
 function renderProducts() {
+  const search = document.getElementById("searchInput").value.toLowerCase();
 
-  let q = $("searchInput").value.trim().toLowerCase();
-
-  let list = products.filter(p =>
-    (activeCategory === "All" || p.category === activeCategory) &&
-    (`${p.name} ${p.category}`.toLowerCase().includes(q))
-  );
-
-  $("productHeading").textContent =
-    q ? "Search results" :
-    activeCategory === "All" ? "Popular products" :
-    activeCategory;
-
-  $("resultCount").textContent = list.length + " items";
-
-  $("searchMessage").textContent = q
-    ? `Showing results for “${$("searchInput").value.trim()}”`
-    : "";
-
-  $("noResults").classList.toggle("hidden",!!list.length);
-
-  $("products").innerHTML = list.map(p => `
-    <article class="product">
-
-      <div class="photo">${p.emoji}</div>
-
-      <small>${p.category} · ${p.unit}</small>
-
-      <h3>${p.name}</h3>
-
-      <div class="product-foot">
-
-        <b class="price">${cash(p.price)}</b>
-
-        <button class="add" data-add="${p.id}">
-          + ADD
-        </button>
-
-      </div>
-
-    </article>
-  `).join("");
-
-  document.querySelectorAll("[data-add]").forEach(b => {
-    b.onclick = () => add(+b.dataset.add);
+  const filtered = products.filter(p => {
+    const categoryMatch = selectedCategory === "All" || p.category === selectedCategory;
+    const searchMatch = p.name.toLowerCase().includes(search) ||
+      p.category.toLowerCase().includes(search);
+    return categoryMatch && searchMatch;
   });
 
+  document.getElementById("productHeading").textContent =
+    search ? "Search results" : selectedCategory === "All" ? "All grocery items" : selectedCategory;
+
+  document.getElementById("productCount").textContent = `${filtered.length} items`;
+
+  document.getElementById("productList").innerHTML = filtered.length
+    ? filtered.map(p => `
+      <article class="product">
+        <div class="product-emoji">${p.emoji}</div>
+        <h3>${p.name}</h3>
+        <div class="unit">${p.unit}</div>
+        <div class="price">₹${p.price}</div>
+        <button class="add-btn" onclick="addToCart(${p.id})">＋ Add to Cart</button>
+      </article>
+    `).join("")
+    : `<div class="empty">No matching products found.</div>`;
 }
 
-// ADD TO CART
+function addToCart(id) {
+  const item = cart.find(x => x.id === id);
+  if (item) item.qty++;
+  else cart.push({ id, qty: 1 });
 
-function add(id) {
-
-  cart[id] = (cart[id] || 0) + 1;
-
-  save();
-
-  updateCount();
-
-  toast("Added to your basket");
+  saveData();
+  updateCartBadge();
+  toast("Product added to cart!");
 }
 
-// CART COUNT
+function changeQty(id, amount) {
+  const item = cart.find(x => x.id === id);
+  if (!item) return;
 
-function updateCount() {
+  item.qty += amount;
+  if (item.qty <= 0) cart = cart.filter(x => x.id !== id);
 
-  $("cartCount").textContent =
-    Object.values(cart).reduce((a,b) => a+b,0);
-
-}
-
-// CART ITEMS
-
-function entries() {
-
-  return Object.entries(cart)
-    .map(([id,qty]) => ({
-      p:products.find(x => x.id === +id),
-      qty
-    }))
-    .filter(x => x.p);
-
-}
-
-function subtotal() {
-
-  return entries().reduce(
-    (s,x) => s + x.p.price * x.qty,0
-  );
-
-}
-
-// CHANGE QUANTITY
-
-function qty(id,n) {
-
-  cart[id] = (cart[id] || 0) + n;
-
-  if(cart[id] <= 0) delete cart[id];
-
-  save();
-
-  updateCount();
-
+  saveData();
   renderCart();
-
+  updateCartBadge();
 }
 
-// DISPLAY CART
+function getCartTotal() {
+  return cart.reduce((total, item) => {
+    const p = products.find(x => x.id === item.id);
+    return total + (p ? p.price * item.qty : 0);
+  }, 0);
+}
 
 function renderCart() {
+  const container = document.getElementById("cartItems");
 
-  let list = entries();
+  if (!cart.length) {
+    container.innerHTML = `<div class="empty">🛒 Your cart is empty.<br>Start shopping for groceries!</div>`;
+    document.getElementById("cartSummary").innerHTML = "Total: ₹0";
+    return;
+  }
 
-  $("cartItems").innerHTML = list.length
-
-    ? list.map(({p,qty}) => `
-
+  container.innerHTML = cart.map(item => {
+    const p = products.find(x => x.id === item.id);
+    return `
       <div class="cart-row">
-
-        <div class="cart-emoji">${p.emoji}</div>
-
-        <div class="cart-info">
-          <b>${p.name}</b>
-          <small>${cash(p.price)} · ${p.unit}</small>
+        <div>
+          <h3>${p.emoji} ${p.name}</h3>
+          <small>₹${p.price} × ${item.qty} (${p.unit})</small>
+          <br><strong>₹${p.price * item.qty}</strong>
         </div>
-
-        <div class="qty">
-
-          <button onclick="qty(${p.id},-1)">−</button>
-
-          <b>${qty}</b>
-
-          <button onclick="qty(${p.id},1)">+</button>
-
+        <div class="qty-controls">
+          <button onclick="changeQty(${p.id},-1)">−</button>
+          <b>${item.qty}</b>
+          <button onclick="changeQty(${p.id},1)">+</button>
         </div>
-
-      </div>
-
-    `).join("")
-
-    : `
-      <div class="empty">
-        🧺
-        <h3>Your basket is empty</h3>
-        <p>Choose fresh products from our store.</p>
-        <button class="primary" onclick="navigate('home')">
-          Explore products
-        </button>
       </div>
     `;
+  }).join("");
 
-  $("cartSummary").innerHTML = list.length
-
-    ? `
-      <div class="line">
-        <span>Subtotal</span>
-        <b>${cash(subtotal())}</b>
-      </div>
-
-      <div class="line">
-        <span>Delivery charge</span>
-        <b>₹20</b>
-      </div>
-
-      <div class="line total">
-        <span>Total</span>
-        <b>${cash(subtotal()+20)}</b>
-      </div>
-
-      <button class="primary wide" onclick="checkout()">
-        Proceed to checkout →
-      </button>
-
-      <p class="muted">Demo only. No payment is collected.</p>
-    `
-    : "";
-
+  const total = getCartTotal();
+  document.getElementById("cartSummary").innerHTML = `
+    Items total: ₹${total}<br>
+    Delivery charge: <strong>FREE (demo)</strong><br>
+    <strong>Grand total: ₹${total}</strong>
+  `;
 }
 
-// MODAL
-
-function openModal(html) {
-
-  $("modalBody").innerHTML = html;
-
-  $("backdrop").classList.remove("hidden");
-
-  $("modal").classList.remove("hidden");
-
+function updateCartBadge() {
+  const count = cart.reduce((sum, item) => sum + item.qty, 0);
+  document.getElementById("cartBadge").textContent = count;
 }
 
-function closeModal() {
+function saveAccount() {
+  customer.name = document.getElementById("customerName").value.trim();
+  customer.phone = document.getElementById("customerPhone").value.trim();
+  customer.address = document.getElementById("customerAddress").value.trim();
 
-  $("backdrop").classList.add("hidden");
+  if (!customer.name || !customer.phone || !customer.address) {
+    toast("Please fill in all customer details.");
+    return;
+  }
 
-  $("modal").classList.add("hidden");
+  if (!/^[0-9]{10}$/.test(customer.phone)) {
+    toast("Enter a valid 10-digit mobile number.");
+    return;
+  }
 
+  saveData();
+  toast("Customer details saved!");
 }
-
-// LOGIN
-
-function showLogin() {
-
-  openModal(`
-
-    <small class="eyebrow">YOUR GRAMABASKET ACCOUNT</small>
-
-    <h2>Login / Create account</h2>
-
-    <p class="muted">
-      Presentation demo: enter any name and a 10-digit mobile number.
-    </p>
-
-    <form id="loginForm">
-
-      <div class="field">
-        <label>Your name</label>
-        <input name="name" required placeholder="Enter your name">
-      </div>
-
-      <div class="field">
-        <label>Mobile number</label>
-        <input name="phone" required pattern="[0-9]{10}"
-          maxlength="10" inputmode="numeric"
-          placeholder="10-digit mobile number">
-      </div>
-
-      <button class="primary wide">Continue</button>
-
-    </form>
-
-  `);
-
-  $("loginForm").onsubmit = e => {
-
-    e.preventDefault();
-
-    let d = Object.fromEntries(new FormData(e.target));
-
-    customer = {
-      name:d.name.trim(),
-      phone:d.phone
-    };
-
-    save();
-
-    closeModal();
-
-    renderAccount();
-
-    toast("Welcome to Gramabasket!");
-
-  };
-
-}
-
-// ACCOUNT
 
 function renderAccount() {
+  document.getElementById("customerName").value = customer.name || "";
+  document.getElementById("customerPhone").value = customer.phone || "";
+  document.getElementById("customerAddress").value = customer.address || "";
 
-  $("accountPanel").innerHTML = customer
-
-    ? `
-      <div class="profile">
-
-        <div class="avatar">👤</div>
-
-        <div>
-          <h3>${safe(customer.name)}</h3>
-          <p>+91 ${safe(customer.phone)}</p>
-        </div>
-
-        <button class="add" onclick="logout()">Log out</button>
-
-      </div>
-    `
-
-    : `
-      <div class="profile">
-
-        <div class="avatar">👋</div>
-
-        <div>
-          <h3>Welcome, shopper!</h3>
-          <p>Login to place and track demo orders.</p>
-        </div>
-
-        <button class="primary" onclick="showLogin()">Login</button>
-
-      </div>
-    `;
-
+  const latest = orders[0];
+  document.getElementById("latestOrder").innerHTML = latest
+    ? `Order #${latest.id}<br>Status: <strong>${latest.status}</strong><br>Total: ₹${latest.total}`
+    : "No orders placed yet.";
 }
-
-function logout() {
-
-  customer = null;
-
-  save();
-
-  renderAccount();
-
-  toast("Logged out");
-
-}
-
-// CHECKOUT
 
 function checkout() {
+  if (!cart.length) {
+    toast("Your cart is empty!");
+    return;
+  }
 
-  if(!entries().length)
-    return toast("Your basket is empty");
+  if (!customer.name || !customer.phone || !customer.address) {
+    toast("Please enter your details in the Account section first.");
+    showPage("accountPage");
+    return;
+  }
 
-  if(!customer)
-    return showLogin();
-
-  openModal(`
-
-    <small class="eyebrow">ONE LAST STEP</small>
-
-    <h2>Delivery details</h2>
-
-    <p class="muted">
-      Demo checkout only. No real payment or delivery.
-    </p>
-
-    <form id="checkoutForm">
-
-      <div class="field">
-        <label>Customer name</label>
-        <input name="name" required value="${safe(customer.name)}">
-      </div>
-
-      <div class="field">
-        <label>Mobile number</label>
-        <input name="phone" required pattern="[0-9]{10}"
-          maxlength="10" value="${safe(customer.phone)}">
-      </div>
-
-      <div class="field">
-        <label>Delivery address</label>
-        <textarea name="address" required
-          placeholder="House number, street, area, city"></textarea>
-      </div>
-
-      <div class="field">
-        <label>Payment method</label>
-        <select name="payment">
-          <option>Cash on delivery (demo)</option>
-          <option>UPI (demo only)</option>
-        </select>
-      </div>
-
-      <div class="line total">
-        <span>Total</span>
-        <b>${cash(subtotal()+20)}</b>
-      </div>
-
-      <button class="primary wide">
-        Place demo order
-      </button>
-
-    </form>
-
-  `);
-
-  $("checkoutForm").onsubmit = e => {
-
-    e.preventDefault();
-
-    let d = Object.fromEntries(new FormData(e.target));
-
-    orders.unshift({
-
-      id:"GB" + Date.now().toString().slice(-7),
-
-      name:d.name,
-
-      phone:d.phone,
-
-      address:d.address,
-
-      payment:d.payment,
-
-      items:entries().map(x => ({
-        name:x.p.name,
-        qty:x.qty,
-        price:x.p.price,
-        emoji:x.p.emoji
-      })),
-
-      total:subtotal()+20,
-
-      status:"Order placed",
-
-      date:new Date().toLocaleString()
-
-    });
-
-    customer = {
-      name:d.name,
-      phone:d.phone
-    };
-
-    cart = {};
-
-    save();
-
-    updateCount();
-
-    closeModal();
-
-    showTracking();
-
-    toast("Demo order placed successfully!");
-
+  const total = getCartTotal();
+  const order = {
+    id: "GB" + Date.now().toString().slice(-8),
+    customer: { ...customer },
+    items: cart.map(item => {
+      const p = products.find(x => x.id === item.id);
+      return { name: p.name, qty: item.qty, price: p.price };
+    }),
+    total,
+    status: "Order Placed",
+    date: new Date().toLocaleString()
   };
 
+  orders.unshift(order);
+  cart = [];
+  saveData();
+  updateCartBadge();
+
+  alert("Your demo order has been placed!\nOrder ID: " + order.id);
+  showPage("trackingPage");
 }
 
-// ORDER TRACKING
+function renderTracking() {
+  const box = document.getElementById("trackingDetails");
+  const order = orders[0];
 
-function orderHtml(o) {
+  if (!order) {
+    box.innerHTML = "You have no orders yet.";
+    return;
+  }
 
-  let states = [
-    "Order placed",
-    "Confirmed",
-    "Out for delivery",
-    "Delivered"
-  ];
+  const steps = ["Order Placed", "Accepted", "Packed", "Out for Delivery", "Delivered"];
+  const current = steps.indexOf(order.status);
 
-  let idx = states.indexOf(o.status);
-
-  return `
-
-    <div class="order">
-
-      <div style="display:flex;justify-content:space-between;gap:8px">
-
-        <h3>${o.id}</h3>
-
-        <span class="status">${o.status}</span>
-
-      </div>
-
-      <p class="muted">
-        ${safe(o.date)} ·
-        ${o.items.map(i => safe(i.name)+" × "+i.qty).join(", ")}
-      </p>
-
-      <div class="track">
-
-        ${states.map((s,i) => `
-
-          <span class="step ${i<=idx ? "done" : ""}">
-            <i></i>${s}
-          </span>
-
-        `).join("")}
-
-      </div>
-
-      <b>${cash(o.total)}</b>
-
-    </div>
-
+  box.innerHTML = `
+    <h3>Order #${order.id}</h3>
+    <p>Placed: ${order.date}</p>
+    <p>Total: <strong>₹${order.total}</strong></p>
+    <h3>${order.status}</h3>
+    ${steps.map((s, i) => `
+      <p>${i <= current ? "✅" : "◯"} ${s}</p>
+    `).join("")}
+    <hr>
+    <strong>Delivery address:</strong><br>
+    ${order.customer.address}
   `;
-
 }
 
-function showTracking() {
+function renderAdmin() {
+  const box = document.getElementById("adminOrders");
 
-  navigate("tracking");
+  if (!orders.length) {
+    box.innerHTML = `<div class="empty">No demo orders received yet.</div>`;
+    return;
+  }
 
-  let mine = customer
-    ? orders.filter(o => o.phone === customer.phone)
-    : [];
-
-  $("trackingList").innerHTML = mine.length
-
-    ? mine.map(orderHtml).join("")
-
-    : `
-      <div class="empty">
-        📦
-        <h3>No orders yet</h3>
-        <p>Place a demo order to see tracking here.</p>
-        <button class="primary" onclick="navigate('home')">
-          Start shopping
-        </button>
-      </div>
-    `;
-
-}
-
-// ADMIN DASHBOARD
-
-function showAdmin() {
-
-  navigate("admin");
-
-  $("adminPanel").innerHTML = `
-
-    <p class="muted">
-      Demo dashboard. Orders are saved in this browser only.
-    </p>
-
-    <div class="tabs">
-
-      <button class="active" id="ordersTab">
-        Orders (${orders.length})
-      </button>
-
-      <button id="productsTab">
-        Products (${products.length})
-      </button>
-
+  box.innerHTML = orders.map(order => `
+    <div class="order-card">
+      <h3>Order #${order.id}</h3>
+      <p><b>Customer:</b> ${order.customer.name}</p>
+      <p><b>Phone:</b> ${order.customer.phone}</p>
+      <p><b>Address:</b> ${order.customer.address}</p>
+      <p><b>Amount:</b> ₹${order.total}</p>
+      <p><b>Items:</b> ${order.items.map(i => `${i.name} × ${i.qty}`).join(", ")}</p>
+      <p><b>Status:</b> ${order.status}</p>
+      <select id="status-${order.id}">
+        ${["Order Placed", "Accepted", "Packed", "Out for Delivery", "Delivered", "Cancelled"]
+          .map(s => `<option ${s === order.status ? "selected" : ""}>${s}</option>`).join("")}
+      </select>
+      <button class="primary-btn full" onclick="updateOrder('${order.id}')">Update Order</button>
     </div>
-
-    <div id="adminContent"></div>
-
-  `;
-
-  renderAdminOrders();
-
-  $("ordersTab").onclick = () => {
-    setTab("ordersTab");
-    renderAdminOrders();
-  };
-
-  $("productsTab").onclick = () => {
-
-    setTab("productsTab");
-
-    $("adminContent").innerHTML = `
-
-      <p class="muted">
-        To add or edit products, change the products array at the top of app.js.
-      </p>
-
-      <table class="table">
-
-        <tr>
-          <th>Product</th>
-          <th>Category</th>
-          <th>Price</th>
-        </tr>
-
-        ${products.map(p => `
-          <tr>
-            <td>${p.emoji} ${p.name}</td>
-            <td>${p.category}</td>
-            <td>${cash(p.price)}</td>
-          </tr>
-        `).join("")}
-
-      </table>
-
-    `;
-
-  };
-
+  `).join("");
 }
 
-function setTab(id) {
+function updateOrder(id) {
+  const order = orders.find(o => o.id === id);
+  if (!order) return;
 
-  document.querySelectorAll(".tabs button").forEach(b =>
-    b.classList.remove("active")
-  );
-
-  $(id).classList.add("active");
-
+  order.status = document.getElementById("status-" + id).value;
+  saveData();
+  renderAdmin();
+  toast("Order status updated!");
 }
 
-function renderAdminOrders() {
-
-  $("adminContent").innerHTML = orders.length
-
-    ? `
-
-      <table class="table">
-
-        <tr>
-          <th>Order</th>
-          <th>Customer</th>
-          <th>Total</th>
-          <th>Status</th>
-        </tr>
-
-        ${orders.map(o => `
-
-          <tr>
-
-            <td>${o.id}</td>
-
-            <td>${safe(o.name)}</td>
-
-            <td>${cash(o.total)}</td>
-
-            <td>
-
-              <select data-status="${o.id}">
-
-                ${[
-                  "Order placed",
-                  "Confirmed",
-                  "Out for delivery",
-                  "Delivered"
-                ].map(s => `
-                  <option ${s===o.status ? "selected" : ""}>
-                    ${s}
-                  </option>
-                `).join("")}
-
-              </select>
-
-            </td>
-
-          </tr>
-
-        `).join("")}
-
-      </table>
-
-    `
-
-    : "<p class='muted'>No demo orders yet.</p>";
-
-  document.querySelectorAll("[data-status]").forEach(s => {
-
-    s.onchange = () => {
-
-      orders.find(o => o.id === s.dataset.status).status = s.value;
-
-      save();
-
-      toast("Order status updated");
-
-      renderAdminOrders();
-
-    };
-
-  });
-
+function changeLocation() {
+  const location = prompt("Enter your delivery area or village:");
+  if (location && location.trim()) {
+    document.getElementById("locationText").textContent = location.trim();
+    localStorage.setItem("gramabasket_location", location.trim());
+  }
 }
 
-// ABOUT
-
-function showAbout() {
-
-  openModal(`
-
-    <small class="eyebrow">OUR STORY</small>
-
-    <h2>About Gramabasket 🌱</h2>
-
-    <p class="muted">
-      Gramabasket is an online grocery store concept designed
-      to make everyday shopping simple. Discover fresh fruits,
-      vegetables and daily essentials in one convenient place.
-    </p>
-
-    <p class="muted">
-      College presentation prototype · Demo orders only.
-    </p>
-
-  `);
-
+function toast(message) {
+  const box = document.getElementById("toast");
+  box.textContent = message;
+  box.style.display = "block";
+  setTimeout(() => box.style.display = "none", 2200);
 }
 
-// LOCATION
+function startApp() {
+  const savedLocation = localStorage.getItem("gramabasket_location");
+  if (savedLocation) {
+    document.getElementById("locationText").textContent = savedLocation;
+  }
 
-function editLocation() {
-
-  openModal(`
-
-    <small class="eyebrow">DELIVERY LOCATION</small>
-
-    <h2>Where should we deliver?</h2>
-
-    <div class="field">
-
-      <label>Your area / city</label>
-
-      <input id="locationInput"
-        placeholder="Enter your area or city"
-        value="${safe(localStorage.getItem("gb_location") || "")}">
-
-    </div>
-
-    <button class="primary wide" onclick="saveLocation()">
-      Save location
-    </button>
-
-  `);
-
-}
-
-function saveLocation() {
-
-  let value = $("locationInput").value.trim();
-
-  if(!value)
-    return toast("Enter your location");
-
-  localStorage.setItem("gb_location",value);
-
-  $("locationText").textContent = value;
-
-  closeModal();
-
-}
-
-// INITIALIZE APP
-
-$("searchInput").addEventListener("input",renderProducts);
-
-$("clearSearch").onclick = () => {
-  $("searchInput").value = "";
+  renderCategories();
   renderProducts();
-};
+  updateCartBadge();
+}
 
-$("locationText").textContent =
-  localStorage.getItem("gb_location") || "Your location";
-
-renderCategories();
-
-renderProducts();
-
-renderAccount();
-
-updateCount();
+startApp();
