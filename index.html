@@ -4,38 +4,132 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Gramabasket - Online Grocery</title>
+  <meta name="theme-color" content="#176b3a">
+  <title>Gramabasket | Fresh Groceries</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<header>
-  <h2>🛒 GramaBasket</h2>
-  <nav>
-    <button onclick="showHome()">Home</button>
-    <button onclick="showLogin()">Login</button>
-    <button onclick="showCart()">Cart 🛒 (<span id="cartCount">0</span>)</button>
-    <button onclick="showAdmin()">Admin</button>
-  </nav>
+<header class="header">
+  <a class="brand" href="#">
+    <b class="logo">g</b>
+    <span>grama<strong>basket</strong>
+      <small>FRESHNESS, EVERY DAY</small>
+    </span>
+  </a>
+
+  <button class="location" onclick="editLocation()">
+    📍 <span id="locationText">Your location</span>⌄
+  </button>
+
+  <button onclick="navigate('account')">👤</button>
 </header>
 
-<section class="hero">
-  <h1>Fresh Groceries at Your Doorstep</h1>
-  <p>Shop fresh fruits, vegetables and daily essentials.</p>
-  <button onclick="showProducts()">Shop Now</button>
-</section>
+<main id="homePage" class="page active">
 
-<main>
-  <h2>Our Products</h2>
-  <div id="products" class="product-grid"></div>
-  <section id="content"></section>
+  <section class="welcome">
+    <div>
+      <small>HELLO, GOOD DAY! 👋</small>
+      <h1>Freshness is <em>just around the corner.</em></h1>
+      <p>Daily essentials, handpicked and delivered with care.</p>
+    </div>
+    <div class="hero-art">🥬 🍅 🥕<br>🍎 🥑 🍌</div>
+  </section>
+
+  <label class="search">
+    🔍
+    <input id="searchInput" type="search"
+      placeholder="Search fruits, vegetables, milk...">
+    <button id="clearSearch">×</button>
+  </label>
+
+  <p id="searchMessage"></p>
+
+  <section class="banner">
+    <div>
+      <small>FRESH PICKS FOR YOU</small>
+      <h2>Good food.<br>Good mood.</h2>
+      <p>Bring home something fresh today.</p>
+      <button onclick="document.getElementById('catalogue').scrollIntoView()">
+        Explore groceries →
+      </button>
+    </div>
+    <div class="banner-art">🥦 🍊 🥑</div>
+  </section>
+
+  <section class="section">
+    <h2>Shop by category</h2>
+    <div id="categories" class="categories"></div>
+  </section>
+
+  <section class="section" id="catalogue">
+    <h2 id="productHeading">Popular products</h2>
+    <div id="products" class="products"></div>
+    <div id="noResults" class="hidden">
+      No products found.
+    </div>
+  </section>
+
+</main>
+
+<main id="cartPage" class="page">
+  <h1>My Basket 🛒</h1>
+  <div id="cartItems"></div>
+  <div id="cartSummary"></div>
+</main>
+
+<main id="accountPage" class="page">
+  <h1>My Account</h1>
+  <div id="accountPanel"></div>
+
+  <button onclick="showTracking()">📦 My Orders</button>
+  <button onclick="showAdmin()">🧑‍💼 Admin Dashboard</button>
+</main>
+
+<main id="trackingPage" class="page">
+  <h1>Order Tracking</h1>
+  <div id="trackingList"></div>
+</main>
+
+<main id="adminPage" class="page">
+  <h1>Admin Dashboard</h1>
+  <div id="adminPanel"></div>
 </main>
 
 <footer>
-  <h3>GramaBasket</h3>
-  <p>Freshness at your doorstep.</p>
-  <p>© 2026 Gramabasket Demo</p>
+  <b>grama<strong>basket</strong></b>
+  <p>Freshness, every day.</p>
 </footer>
+
+<nav class="bottom-nav">
+  <button class="nav-item active" data-page="home"
+    onclick="navigate('home')">
+    <span>⌂</span>
+    <small>Home</small>
+  </button>
+
+  <button class="nav-item" data-page="cart"
+    onclick="navigate('cart')">
+    <span>🛒<i id="cartCount">0</i></span>
+    <small>Cart</small>
+  </button>
+
+  <button class="nav-item" data-page="account"
+    onclick="navigate('account')">
+    <span>♙</span>
+    <small>Account</small>
+  </button>
+</nav>
+
+<div id="backdrop" class="backdrop hidden"
+  onclick="closeModal()"></div>
+
+<section id="modal" class="modal hidden">
+  <button class="close" onclick="closeModal()">×</button>
+  <div id="modalBody"></div>
+</section>
+
+<div id="toast" class="toast hidden"></div>
 
 <script src="app.js"></script>
 </body>
